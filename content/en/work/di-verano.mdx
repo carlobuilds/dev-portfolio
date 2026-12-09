@@ -1,0 +1,84 @@
+---
+title: "Di Verano Bakery"
+summary: "The website for a bakery in Zacatecas, Mexico: the menu with prices, a cart to build the order, and a WhatsApp message that reaches the baker with everything she needs to confirm it."
+tags: ["HTML", "Tailwind CSS", "WhatsApp ordering", "Local SEO"]
+cover: ""
+order: 4
+status: "in-development"
+client: "Di Verano Bakery"
+year: "2026"
+role: "Design, visual identity, development and local SEO"
+flow: ["Menu with prices", "Cart", "Date & delivery", "Baker's WhatsApp"]
+---
+
+<Todo>Carlo — confirm whether diveranobakery.mx is live (the site's WhatsApp number is still a sample) and the client's permission</Todo>
+
+<TLDR>
+
+- **What:** a one-page site with the menu, prices, how ordering works and FAQs, plus a cart that sends the order on WhatsApp.
+- **For:** Di Verano Bakery, cakes and loaves made to order in Zacatecas and Guadalupe.
+- **Result:** <Todo>Carlo — headline number, e.g. WhatsApp orders per month</Todo>
+
+</TLDR>
+
+## Context
+
+A bakery that sells made to order, two days in advance, for pickup or delivery. To take an order the baker needs to know which flavors, how many, for what date, pickup or delivery, and any allergies.
+
+## The problem
+
+When those details arrive in scattered messages, every order turns into a back-and-forth. The site had to answer the questions before the first message and make the order arrive complete.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  accTitle: How an order arrives
+  accDescr: The customer sees the menu, builds her order in the cart, picks a date and delivery method, and the order is sent to the baker's WhatsApp already written. She can also copy it.
+
+  M["Menu with prices"] --> C["Cart"]
+  C --> F["Date · delivery · allergies"]
+  F --> W["WhatsApp message<br/>already written"]
+```
+
+- **Menu.** Six flavors with prices, lightweight photos in several sizes and a section for slices.
+- **Ordering.** The cart asks for name, date (respecting the two-day lead time), delivery method, address if needed and allergies, and builds the message with the total.
+- **Google.** Structured data for the bakery, menu, priced products and FAQs, so Google understands what it sells and where.
+
+## Key decisions & trade-offs
+
+<Decision title="A single page, no framework" tradeoff="Anything repeated across sections is maintained by hand.">
+
+A business with a short menu doesn't need a server or an app. A single HTML file loads fast on a phone, publishes on any host and anyone can maintain it.
+
+</Decision>
+
+<Decision title="The order goes out on WhatsApp, with a copy option" tradeoff="The baker confirms payment by message.">
+
+Her customers are already on WhatsApp. If the link doesn't open (it happens in some in-app browsers like Instagram's), "Copy my order" leaves the text ready to paste.
+
+</Decision>
+
+## The hard part
+
+**Making the brand not look like every other bakery.** The redesign set its own palette (cream, cocoa, frosting pink, raspberry, butter and pistachio), typefaces, a reusable SVG logo and a photo guide for the baker, because photos that all shared the same tablecloth made the site look generic.
+
+## Results
+
+<Metrics>
+  <Metric label="WhatsApp orders / month" value="[TODO: Carlo]" />
+  <Metric label="PageSpeed Insights · mobile" value="[TODO: Carlo]" />
+</Metrics>
+
+## Stack
+
+<Stack>
+
+- HTML
+- Tailwind CSS
+- JavaScript
+- Schema.org (Bakery, Menu, FAQPage)
+
+</Stack>
+
+<CTA />

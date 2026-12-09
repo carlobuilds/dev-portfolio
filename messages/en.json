@@ -50,16 +50,6 @@
     "externalLink": "Visit",
     "items": [
       {
-        "title": "Telas La Jalisciense",
-        "description": "Digital fabric catalog with a fabric → variant → photo data model and an image pipeline.",
-        "tags": [
-          "Next.js",
-          "Supabase",
-          "Image pipeline"
-        ],
-        "href": ""
-      },
-      {
         "title": "Lead prospecting pipeline",
         "description": "Google Maps scraping with Apify and n8n to build lists for local B2B prospecting.",
         "tags": [

@@ -50,16 +50,6 @@
     "externalLink": "Visitar",
     "items": [
       {
-        "title": "Telas La Jalisciense",
-        "description": "Catálogo digital de telas con un modelo de datos tela → variante → fotos y un pipeline de imágenes.",
-        "tags": [
-          "Next.js",
-          "Supabase",
-          "Pipeline de imágenes"
-        ],
-        "href": ""
-      },
-      {
         "title": "Pipeline de prospección",
         "description": "Scraping de Google Maps con Apify y n8n para armar listas de prospección B2B local.",
         "tags": [
