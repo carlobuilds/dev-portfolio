@@ -1,10 +1,10 @@
 {
   "meta": {
-    "title": "Carlo — AI engineer building agents and automation for real businesses",
+    "title": "Carlo — Websites, WhatsApp ordering catalogs and custom systems for small businesses",
     "titleTemplate": "%s — Carlo",
-    "description": "I build AI agents and automation systems that run in production for real businesses: conversational agents on WhatsApp and Instagram, workflow automation and full-stack web apps.",
-    "ogTagline": "AI agents & automation that run in production",
-    "jobTitle": "AI engineer",
+    "description": "I build websites, catalogs with WhatsApp ordering, AI assistants and custom systems for small businesses.",
+    "ogTagline": "Websites, WhatsApp ordering and custom business systems",
+    "jobTitle": "Web development & automation",
     "caseStudy": "Case study"
   },
   "nav": {
@@ -16,24 +16,23 @@
     "process": "Process",
     "about": "About",
     "contact": "Contact",
-    "bookCall": "Book a call",
     "language": "Language",
     "themeToggle": "Toggle light and dark theme",
     "localeNames": {
       "en": "English",
       "es": "Español"
-    }
+    },
+    "pricing": "Pricing"
   },
   "hero": {
     "name": "Carlo",
-    "headline": "I build AI agents and automation systems that run in production for real businesses.",
-    "subline": "AI engineer · Co-founder of Ápice HQ · Based in Mexico, working remote (GMT-6)",
-    "primaryCta": "Book a call",
+    "headline": "Websites, catalogs with WhatsApp ordering and custom systems for small businesses.",
+    "subline": "Web development & automation · Co-founder of Ápice HQ · Mexico (GMT-6), working remote",
     "secondaryCta": "See my work"
   },
   "work": {
     "eyebrow": "Selected work",
-    "title": "Systems running for real clients — and the one I use myself.",
+    "title": "Systems real businesses use every day.",
     "readCase": "Read the case study",
     "status": {
       "production": "In production",
@@ -53,41 +52,99 @@
       {
         "title": "Telas La Jalisciense",
         "description": "Digital fabric catalog with a fabric → variant → photo data model and an image pipeline.",
-        "tags": ["Next.js", "Supabase", "Image pipeline"],
+        "tags": [
+          "Next.js",
+          "Supabase",
+          "Image pipeline"
+        ],
         "href": ""
       },
       {
         "title": "Lead prospecting pipeline",
         "description": "Google Maps scraping with Apify and n8n to build lists for local B2B prospecting.",
-        "tags": ["Apify", "n8n", "Google Maps"],
+        "tags": [
+          "Apify",
+          "n8n",
+          "Google Maps"
+        ],
         "href": ""
       }
     ]
   },
   "services": {
     "eyebrow": "What I build",
-    "title": "Three kinds of projects, one standard: they run in production, with real customers.",
+    "title": "What a business needs to sell and run better, built to hold up day to day.",
     "items": [
       {
-        "title": "Conversational agents",
-        "channels": "WhatsApp · Instagram · Web",
-        "description": "Assistants that answer questions, qualify leads and book appointments using your real calendar, prices and policies — connected to the systems you already use, not a generic chatbot."
+        "title": "Websites that sell",
+        "channels": "Site · Google · Social",
+        "description": "A fast mobile site that answers what customers always ask (prices, hours, location) and sends them straight to WhatsApp. Set up to show in Google when people search locally."
       },
       {
-        "title": "Workflow automation & integrations",
-        "channels": "n8n · APIs · Supabase",
-        "description": "The tools you already pay for, connected so data moves on its own: lead capture, enrichment, notifications and reporting — with logs and alerts so you know when something breaks."
+        "title": "Catalogs & custom systems",
+        "channels": "Catalog · Inventory · Payments",
+        "description": "Your catalog online with WhatsApp ordering, inventory, payments or access control: a system built around how your business works, with an admin panel your team can actually use."
       },
       {
-        "title": "Full-stack web apps & SaaS",
-        "channels": "Next.js · Supabase · Multi-tenant",
-        "description": "From a fast site that answers your customers' questions to a multi-tenant product: data model, authentication, permissions and an interface people actually use."
+        "title": "WhatsApp assistants & automation",
+        "channels": "WhatsApp · Instagram · n8n",
+        "description": "An assistant that answers questions and books appointments with your real prices and hours, and repetitive tasks that run on their own. With alerts so you know something broke before your customers do."
       }
     ]
   },
+  "pricing": {
+    "eyebrow": "Pricing",
+    "title": "Clear ranges up front, so you know whether it fits before you message me.",
+    "rangeLabel": "Range:",
+    "items": [
+      {
+        "title": "Business website",
+        "example": "Like Hanami Hair Studio or Di Verano Bakery",
+        "includes": [
+          "Custom design, fast on mobile",
+          "Direct WhatsApp button and Google Maps location",
+          "Set up for local search"
+        ],
+        "range": "[TODO: Carlo — range in USD, e.g. $X–$Y]"
+      },
+      {
+        "title": "Catalog with WhatsApp ordering",
+        "example": "Like the Telas La Jalisciense catalog",
+        "includes": [
+          "Catalog with photos, prices, colors and search",
+          "Customers build an order and send it on WhatsApp",
+          "Admin panel for your team to manage products and prices"
+        ],
+        "range": "[TODO: Carlo — range in USD]"
+      },
+      {
+        "title": "Custom system",
+        "example": "Like the gym front desk: payments, check-ins and cash closing",
+        "includes": [
+          "Inventory, payments, customers or whatever your operation needs",
+          "User roles (owner, staff)",
+          "Works on tablet, phone and desktop"
+        ],
+        "range": "[TODO: Carlo — range in USD]"
+      },
+      {
+        "title": "AI WhatsApp assistant",
+        "example": "Like HanamiBot, which answers and books appointments",
+        "includes": [
+          "Answers with your real prices, hours and policies",
+          "Books appointments or takes orders",
+          "Alerts and quality review from day one"
+        ],
+        "range": "[TODO: Carlo — range in USD, plus monthly fee if any]"
+      }
+    ],
+    "note": "Prices in US dollars. The exact price depends on what you need, and you get it in writing before any work starts.",
+    "cta": "Get a quote",
+    "whatsappMessage": "Hi Carlo, I saw your pricing and I'd like a quote for a project."
+  },
   "process": {
     "eyebrow": "How I work",
-    "title": "Monitoring isn't a phase at the end. It ships with the first release.",
+    "title": "First I learn how your business works. Then I build, and I stay to keep it running.",
     "steps": [
       {
         "title": "Discovery",
@@ -121,13 +178,12 @@
   },
   "contact": {
     "eyebrow": "Contact",
-    "title": "Have a process that should run on its own?",
-    "description": "Tell me what's slowing your team down. On a short call we'll work out whether an agent or an automation is the right fix — and if it isn't, I'll say so.",
-    "bookCall": "Book a call",
+    "title": "What would you like your business to do on its own?",
+    "description": "Message me on WhatsApp with what you need. I'll tell you what I'd build, what it would cost and how long it would take. If it's not worth it for you, I'll say so.",
     "email": "Email",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "timezone": "Remote from Mexico · GMT-6 · English & Spanish"
+    "timezone": "Mexico · GMT-6 · English and Spanish"
   },
   "case": {
     "back": "All work",
@@ -141,16 +197,21 @@
     "diagramError": "The diagram couldn't be rendered. Source:",
     "nextCase": "Next case study",
     "cta": {
-      "title": "Need something like this?",
-      "body": "Tell me about your process and I'll tell you honestly whether an agent, an automation or neither is the right fix.",
-      "button": "Book a call"
+      "title": "Need something like this for your business?",
+      "body": "Tell me how you work today and I'll tell you honestly what's worth building, what it would cost and how long it would take.",
+      "whatsappMessage": "Hi Carlo, I saw one of your projects and I'd like something similar for my business."
     }
   },
   "cta": {
-    "emailMe": "Email me"
+    "whatsapp": "Get a quote on WhatsApp",
+    "whatsappShort": "WhatsApp",
+    "booking": "Book a call",
+    "email": "Email me",
+    "contact": "Contact",
+    "whatsappMessage": "Hi Carlo, I saw your portfolio and I'd like a quote for a project."
   },
   "footer": {
-    "tagline": "AI agents, automation and full-stack web — built to run in production.",
+    "tagline": "Websites, catalogs, custom systems and automation for small businesses.",
     "rights": "© {year} Carlo",
     "source": "Built with Next.js, Tailwind CSS and MDX."
   },

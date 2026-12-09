@@ -32,6 +32,11 @@ export const site = {
   url: resolveSiteUrl(),
 
   links: {
+    /**
+     * Main call to action (the site sells to Mexican businesses first).
+     * International format, digits only: 52 + 10-digit number. Required.
+     */
+    whatsapp: "[TODO: Carlo — WhatsApp number, 52 + 10 digits]",
     /** Calendly or Cal.com. Optional: without it, "Book a call" becomes "Email me". */
     booking: "https://calendly.com/carlogarzamx",
     /** Public contact email. Required. */

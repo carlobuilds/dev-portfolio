@@ -5,7 +5,7 @@ import { Container } from "../container";
 
 export async function Hero() {
   const [t, tCta] = await Promise.all([getTranslations("hero"), getTranslations("cta")]);
-  const cta = primaryCta();
+  const cta = primaryCta(tCta("whatsappMessage"));
 
   return (
     <section aria-labelledby="hero-title" className="pt-16 pb-12 md:pt-28 md:pb-20">
@@ -25,7 +25,7 @@ export async function Hero() {
         </p>
         <div className="mt-10 flex flex-wrap gap-3">
           <ButtonLink href={cta.href} external={cta.external}>
-            {cta.kind === "email" ? tCta("emailMe") : t("primaryCta")}
+            {tCta(cta.kind)}
             <ArrowIcon direction={cta.external ? "up-right" : "right"} />
           </ButtonLink>
           <ButtonLink href="#work" variant="secondary">

@@ -1,10 +1,10 @@
 {
   "meta": {
-    "title": "Carlo — Ingeniero de IA que construye agentes y automatización para negocios reales",
+    "title": "Carlo — Páginas web, catálogos con pedidos por WhatsApp y sistemas a la medida para negocios en México",
     "titleTemplate": "%s — Carlo",
-    "description": "Construyo agentes de IA y sistemas de automatización que corren en producción para negocios reales: agentes conversacionales en WhatsApp e Instagram, automatización de procesos y aplicaciones web full-stack.",
-    "ogTagline": "Agentes de IA y automatización que corren en producción",
-    "jobTitle": "Ingeniero de IA",
+    "description": "Construyo páginas web, catálogos con pedidos por WhatsApp, asistentes con IA y sistemas a la medida para negocios en México.",
+    "ogTagline": "Páginas web, pedidos por WhatsApp y sistemas a la medida",
+    "jobTitle": "Desarrollo web y automatización",
     "caseStudy": "Caso de estudio"
   },
   "nav": {
@@ -16,24 +16,23 @@
     "process": "Proceso",
     "about": "Sobre mí",
     "contact": "Contacto",
-    "bookCall": "Agendar llamada",
     "language": "Idioma",
     "themeToggle": "Cambiar entre tema claro y oscuro",
     "localeNames": {
       "en": "English",
       "es": "Español"
-    }
+    },
+    "pricing": "Precios"
   },
   "hero": {
     "name": "Carlo",
-    "headline": "Construyo agentes de IA y sistemas de automatización que corren en producción para negocios reales.",
-    "subline": "Ingeniero de IA · Co-founder de Ápice HQ · En México, trabajo remoto (GMT-6)",
-    "primaryCta": "Agendar llamada",
+    "headline": "Páginas web, catálogos con pedidos por WhatsApp y sistemas a la medida para negocios en México.",
+    "subline": "Desarrollo web y automatización · Co-founder de Ápice HQ · México (GMT-6)",
     "secondaryCta": "Ver proyectos"
   },
   "work": {
     "eyebrow": "Proyectos seleccionados",
-    "title": "Sistemas que corren para clientes reales — y el que uso yo mismo.",
+    "title": "Sistemas que negocios reales usan todos los días.",
     "readCase": "Leer el caso",
     "status": {
       "production": "En producción",
@@ -53,41 +52,99 @@
       {
         "title": "Telas La Jalisciense",
         "description": "Catálogo digital de telas con un modelo de datos tela → variante → fotos y un pipeline de imágenes.",
-        "tags": ["Next.js", "Supabase", "Pipeline de imágenes"],
+        "tags": [
+          "Next.js",
+          "Supabase",
+          "Pipeline de imágenes"
+        ],
         "href": ""
       },
       {
         "title": "Pipeline de prospección",
         "description": "Scraping de Google Maps con Apify y n8n para armar listas de prospección B2B local.",
-        "tags": ["Apify", "n8n", "Google Maps"],
+        "tags": [
+          "Apify",
+          "n8n",
+          "Google Maps"
+        ],
         "href": ""
       }
     ]
   },
   "services": {
     "eyebrow": "Qué construyo",
-    "title": "Tres tipos de proyecto, un mismo estándar: corren en producción, con clientes reales.",
+    "title": "Lo que tu negocio necesita para vender y operar mejor, hecho para aguantar el día a día.",
     "items": [
       {
-        "title": "Agentes conversacionales",
-        "channels": "WhatsApp · Instagram · Web",
-        "description": "Asistentes que responden dudas, califican prospectos y agendan citas con tu agenda, precios y políticas reales — conectados a los sistemas que ya usas, no un chatbot genérico."
+        "title": "Páginas web que venden",
+        "channels": "Sitio · Google · Redes",
+        "description": "Una página rápida en el celular que responde lo que tus clientes siempre preguntan (precios, horarios, ubicación) y los manda directo a WhatsApp. Lista para aparecer en Google cuando te buscan en tu ciudad."
       },
       {
-        "title": "Automatización e integraciones",
-        "channels": "n8n · APIs · Supabase",
-        "description": "Las herramientas que ya pagas, conectadas para que los datos se muevan solos: captura de prospectos, enriquecimiento, notificaciones y reportes — con logs y alertas para saber cuándo algo falla."
+        "title": "Catálogos y sistemas a la medida",
+        "channels": "Catálogo · Inventario · Cobros",
+        "description": "Tu catálogo en línea con pedidos por WhatsApp, inventario, cobros o control de acceso: un sistema hecho para cómo trabaja tu negocio, con un panel que tu equipo sí puede usar."
       },
       {
-        "title": "Aplicaciones web y SaaS full-stack",
-        "channels": "Next.js · Supabase · Multi-tenant",
-        "description": "Desde un sitio rápido que resuelve las dudas de tus clientes hasta un producto multi-tenant: modelo de datos, autenticación, permisos y una interfaz que la gente sí usa."
+        "title": "Asistentes de WhatsApp y automatización",
+        "channels": "WhatsApp · Instagram · n8n",
+        "description": "Un asistente que contesta dudas y agenda citas con tus precios y horarios reales, y tareas repetitivas que se hacen solas. Con alertas para saber cuándo algo falla, antes que tus clientes."
       }
     ]
   },
+  "pricing": {
+    "eyebrow": "Precios",
+    "title": "Rangos claros desde el principio, para que sepas si te conviene antes de escribirme.",
+    "rangeLabel": "Rango:",
+    "items": [
+      {
+        "title": "Página web para tu negocio",
+        "example": "Como Hanami Hair Studio o Di Verano Bakery",
+        "includes": [
+          "Diseño a la medida, rápida en celular",
+          "Botón directo a WhatsApp y ubicación en Google Maps",
+          "Configuración para aparecer en búsquedas locales"
+        ],
+        "range": "[TODO: Carlo — rango en MXN, p. ej. $X–$Y]"
+      },
+      {
+        "title": "Catálogo con pedidos por WhatsApp",
+        "example": "Como el catálogo de Telas La Jalisciense",
+        "includes": [
+          "Catálogo con fotos, precios, colores y buscador",
+          "El cliente arma su pedido y lo manda por WhatsApp",
+          "Panel para que tu equipo capture productos y precios"
+        ],
+        "range": "[TODO: Carlo — rango en MXN]"
+      },
+      {
+        "title": "Sistema a la medida",
+        "example": "Como la recepción del gimnasio: cobros, accesos y cortes de caja",
+        "includes": [
+          "Inventario, cobros, clientes o lo que tu operación necesite",
+          "Usuarios con permisos (dueño, empleados)",
+          "Funciona en tablet, celular y computadora"
+        ],
+        "range": "[TODO: Carlo — rango en MXN]"
+      },
+      {
+        "title": "Asistente de WhatsApp con IA",
+        "example": "Como HanamiBot, que contesta y agenda citas",
+        "includes": [
+          "Responde con tus precios, horarios y políticas reales",
+          "Agenda citas o toma pedidos",
+          "Alertas y revisión de calidad desde el primer día"
+        ],
+        "range": "[TODO: Carlo — rango en MXN, y mensualidad si aplica]"
+      }
+    ],
+    "note": "Precios en pesos mexicanos. El precio exacto depende de lo que necesites y te lo doy por escrito antes de empezar.",
+    "cta": "Cotizar mi proyecto",
+    "whatsappMessage": "Hola Carlo, vi tus precios y quiero cotizar un proyecto."
+  },
   "process": {
     "eyebrow": "Cómo trabajo",
-    "title": "El monitoreo no es una fase al final. Sale con la primera versión.",
+    "title": "Primero entiendo cómo trabaja tu negocio. Después construyo, y me quedo para que siga funcionando.",
     "steps": [
       {
         "title": "Descubrimiento",
@@ -121,13 +178,12 @@
   },
   "contact": {
     "eyebrow": "Contacto",
-    "title": "¿Tienes un proceso que debería correr solo?",
-    "description": "Cuéntame qué está frenando a tu equipo. En una llamada corta vemos si un agente o una automatización es la solución correcta — y si no lo es, te lo digo.",
-    "bookCall": "Agendar llamada",
+    "title": "¿Qué te gustaría que tu negocio hiciera solo?",
+    "description": "Escríbeme por WhatsApp qué necesitas. Te digo qué haría, cuánto costaría y cuánto tardaría. Si no te conviene, también te lo digo.",
     "email": "Email",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "timezone": "Remoto desde México · GMT-6 · Español e inglés"
+    "timezone": "México · GMT-6 · Español e inglés"
   },
   "case": {
     "back": "Todos los proyectos",
@@ -141,16 +197,21 @@
     "diagramError": "No se pudo generar el diagrama. Código fuente:",
     "nextCase": "Siguiente caso",
     "cta": {
-      "title": "¿Necesitas algo así?",
-      "body": "Cuéntame de tu proceso y te digo con honestidad si la solución es un agente, una automatización o ninguna de las dos.",
-      "button": "Agendar llamada"
+      "title": "¿Necesitas algo así para tu negocio?",
+      "body": "Cuéntame cómo trabajas hoy y te digo con honestidad qué te conviene construir, cuánto costaría y cuánto tardaría.",
+      "whatsappMessage": "Hola Carlo, vi uno de tus proyectos y quiero algo parecido para mi negocio."
     }
   },
   "cta": {
-    "emailMe": "Escríbeme"
+    "whatsapp": "Cotizar por WhatsApp",
+    "whatsappShort": "WhatsApp",
+    "booking": "Agendar llamada",
+    "email": "Escríbeme",
+    "contact": "Contacto",
+    "whatsappMessage": "Hola Carlo, vi tu portafolio y quiero cotizar un proyecto."
   },
   "footer": {
-    "tagline": "Agentes de IA, automatización y web full-stack — hechos para correr en producción.",
+    "tagline": "Páginas web, catálogos, sistemas a la medida y automatización para negocios en México.",
     "rights": "© {year} Carlo",
     "source": "Hecho con Next.js, Tailwind CSS y MDX."
   },
