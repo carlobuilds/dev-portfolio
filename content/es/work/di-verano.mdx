@@ -1,0 +1,84 @@
+---
+title: "Di Verano Bakery"
+summary: "La página de una repostería en Zacatecas: el menú con precios, un carrito para armar el pedido y un mensaje de WhatsApp que le llega a la repostera con todo lo que necesita para confirmar."
+tags: ["HTML", "Tailwind CSS", "Pedidos por WhatsApp", "SEO local"]
+cover: ""
+order: 4
+status: "in-development"
+client: "Di Verano Bakery"
+year: "2026"
+role: "Diseño, identidad visual, desarrollo y SEO local"
+flow: ["Menú con precios", "Carrito", "Fecha y entrega", "WhatsApp de la repostera"]
+---
+
+<Todo>Carlo — confirmar si diveranobakery.mx ya está publicado (el número de WhatsApp del sitio todavía es de ejemplo) y el permiso del cliente</Todo>
+
+<TLDR>
+
+- **Qué es:** una página de una sola vista con el menú, precios, cómo funciona el pedido y preguntas frecuentes, más un carrito que manda el pedido por WhatsApp.
+- **Para quién:** Di Verano Bakery, pasteles y panqués bajo pedido en Zacatecas y Guadalupe.
+- **Resultado:** <Todo>Carlo — número principal, p. ej. pedidos por WhatsApp al mes</Todo>
+
+</TLDR>
+
+## Contexto
+
+Una repostería que vende bajo pedido, con dos días de anticipación, para recoger o con entrega a domicilio. Para tomar un pedido la repostera necesita saber qué sabores, cuántos, para qué fecha, si se recoge o se entrega y si hay alergias.
+
+## El problema
+
+Si esos datos llegan en mensajes sueltos, cada pedido se vuelve una conversación de ida y vuelta. La página tenía que contestar las dudas antes del primer mensaje y hacer que el pedido llegara completo.
+
+## Arquitectura
+
+```mermaid
+flowchart LR
+  accTitle: Cómo llega un pedido
+  accDescr: La clienta ve el menú, arma su pedido en el carrito, elige fecha y forma de entrega, y el pedido se envía al WhatsApp de la repostera ya escrito. También lo puede copiar.
+
+  M["Menú con precios"] --> C["Carrito"]
+  C --> F["Fecha · entrega · alergias"]
+  F --> W["Mensaje de WhatsApp<br/>ya escrito"]
+```
+
+- **Menú.** Seis sabores con precio, fotos ligeras en varios tamaños y una sección de rebanadas.
+- **Pedido.** El carrito pide nombre, fecha (respetando los dos días de anticipación), forma de entrega, dirección si aplica y alergias, y arma el mensaje con el total.
+- **Google.** Datos estructurados de panadería, menú, productos con precio y preguntas frecuentes, para que Google entienda qué vende y dónde.
+
+## Decisiones clave y trade-offs
+
+<Decision title="Una página sin framework" tradeoff="Lo que se repite entre secciones se mantiene a mano.">
+
+Un negocio con un menú corto no necesita un servidor ni una app. Un solo archivo HTML carga rápido en el celular, se publica en cualquier hosting y lo puede mantener cualquiera.
+
+</Decision>
+
+<Decision title="El pedido sale por WhatsApp, con opción de copiarlo" tradeoff="La repostera confirma el pago por mensaje.">
+
+Sus clientas ya están en WhatsApp. Si el enlace no abre (pasa en algunos navegadores dentro de Instagram), "Copiar mi pedido" deja el texto listo para pegar.
+
+</Decision>
+
+## La parte difícil
+
+**Que la marca no se viera como cualquier otra repostería.** El rediseño definió una paleta propia (crema, cacao, rosa betún, frambuesa, mantequilla y pistache), tipografías, un logo reutilizable en SVG y una guía de fotos para la repostera, porque las fotos con el mismo mantel hacían que la página se viera genérica.
+
+## Resultados
+
+<Metrics>
+  <Metric label="Pedidos por WhatsApp / mes" value="[TODO: Carlo]" />
+  <Metric label="PageSpeed Insights · móvil" value="[TODO: Carlo]" />
+</Metrics>
+
+## Stack
+
+<Stack>
+
+- HTML
+- Tailwind CSS
+- JavaScript
+- Schema.org (Bakery, Menu, FAQPage)
+
+</Stack>
+
+<CTA />

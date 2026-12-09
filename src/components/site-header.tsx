@@ -9,13 +9,13 @@ import { Container } from "./container";
 import { LocaleSwitcher } from "./locale-switcher";
 import { ThemeToggle } from "./theme-toggle";
 
-const NAV = ["work", "services", "process", "about", "contact"] as const;
+const NAV = ["work", "services", "pricing", "process", "contact"] as const;
 
 export async function SiteHeader() {
   const t = await getTranslations("nav");
   const tMeta = await getTranslations("meta");
   const tCta = await getTranslations("cta");
-  const cta = primaryCta();
+  const cta = primaryCta(tCta("whatsappMessage"));
   const locale = await getLocale();
   const locales = routing.locales.map((code) => ({
     code,
@@ -53,7 +53,7 @@ export async function SiteHeader() {
           <LocaleSwitcher current={locale} locales={locales} label={t("language")} />
           <ThemeToggle label={t("themeToggle")} />
           <ButtonLink href={cta.href} external={cta.external} size="sm">
-            {cta.kind === "email" ? tCta("emailMe") : t("bookCall")}
+            {cta.kind === "whatsapp" ? tCta("whatsappShort") : tCta(cta.kind)}
           </ButtonLink>
         </div>
       </Container>

@@ -4,6 +4,17 @@
 
 ---
 
+## 0. Cambio de enfoque (diciembre 2026) — manda sobre lo de abajo
+
+Decisión de Carlo: **en esta etapa el sitio busca clientes freelance en México** (para financiar la LLC en EE. UU.); EE. UU. viene después.
+
+- **Español es el idioma por defecto** (`/`); inglés en `/en`.
+- **CTA principal: WhatsApp** con mensaje prellenado (`site.links.whatsapp`). Agendar llamada queda como opción secundaria en Contacto.
+- **Sección de Precios con rangos** (`messages/*.json` → `pricing`), a propósito: para empezar a vender y filtrar curiosos. Los montos los pone Carlo.
+- **Fuera:** Corebase y AutoJob.
+- **Casos de estudio:** Hanami, Telas La Jalisciense (catálogo), Gimnasio (recepción), Di Verano Bakery y Ápice. Ordenados por tipo de negocio, no por "AI engineer primero".
+- El copy le habla a dueños de negocio, no a hiring managers.
+
 ## 1. Objetivo
 
 - **Meta principal:** conseguir clientes freelance remotos (internacionales primero), con proyectos de agentes de IA, automatización y full-stack.

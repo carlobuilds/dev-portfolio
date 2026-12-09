@@ -1,0 +1,102 @@
+---
+title: "Telas La Jalisciense"
+summary: "El catálogo de una tienda de mercería y telas en Fresnillo: las clientas arman su pedido desde el celular y lo mandan por WhatsApp, y la tienda lo administra desde un panel con el flujo de SICAR que ya conocía."
+tags: ["Next.js", "Supabase", "Pedidos por WhatsApp", "Panel de inventario"]
+cover: ""
+order: 2
+status: "production"
+client: "Telas La Jalisciense"
+year: "2026"
+role: "Diseño, desarrollo, modelo de datos, pipeline de fotos y operación"
+flow: ["Catálogo en el celular", "Pedido armado", "WhatsApp de la tienda", "Panel e inventario"]
+---
+
+<Todo>Carlo — confirmar que la tienda acepta aparecer con nombre, link y capturas</Todo>
+
+<TLDR>
+
+- **Qué es:** un catálogo en línea con pedidos por WhatsApp, más el panel donde la tienda captura productos, precios, fotos y existencias.
+- **Para quién:** Telas La Jalisciense, una tienda de mercería y telas al menudeo en Fresnillo, Zacatecas.
+- **Resultado:** <Todo>Carlo — número principal, p. ej. pedidos por WhatsApp a la semana o artículos publicados</Todo>
+
+</TLDR>
+
+## Contexto
+
+La tienda vende dos cosas muy distintas: tela, que se corta por metro, y mercería (pedrería, encajes, flores, botones), que se vende por pieza, par, bolsa o rollo. Sus clientas compran por WhatsApp. <Todo>Carlo — cómo atendía la tienda los pedidos antes del catálogo</Todo>
+
+## El problema
+
+Una tienda en línea genérica no servía. La venta se cierra en WhatsApp, donde ya están sus clientas, así que un carrito con pago en línea resolvía el problema equivocado. Las plantillas tampoco entienden que un botón no se vende por metro, ni que un mismo producto viene en ocho colores con fotos distintas. Y la dueña viene de SICAR: un panel que no se pareciera a lo que ya usa no lo iba a usar.
+
+## Arquitectura
+
+```mermaid
+flowchart LR
+  accTitle: Cómo funciona el catálogo
+  accDescr: La clienta navega el catálogo en su celular, arma un pedido y lo manda al WhatsApp de la tienda con un folio. La tienda administra productos, precios, fotos y existencias desde un panel. Todo vive en Supabase, que es la fuente de verdad.
+
+  C["Clienta<br/>catálogo en el celular"] --> P["Pedido con folio"]
+  P --> W["WhatsApp de la tienda"]
+  A["Panel de la tienda<br/>estilo SICAR"] --> DB[("Supabase<br/>productos · fotos · existencias")]
+  DB --> C
+  P --> DB
+  classDef truth stroke-width:1.5px
+  class DB truth
+```
+
+- **Catálogo.** Dos catálogos, mercería y telas, con búsqueda que tolera errores de dedo y entiende las palabras de la clientela, filtros por color y categoría que se pueden compartir como link, y una ficha con zoom.
+- **Pedido.** La clienta elige cantidades en la unidad correcta (medios metros para tela, piezas para botones), escoge cómo recibirlo y manda el pedido al WhatsApp de la tienda con un folio para encontrarlo después.
+- **Panel.** Artículos, entradas y salidas, conteo físico, cambio de precios por departamento y usuarios con permisos (dueña, empleada, revisor), con el vocabulario y los atajos de teclado de SICAR.
+- **Fotos.** Cada foto se guarda como original y se generan versiones ligeras para el celular.
+
+## Decisiones clave y trade-offs
+
+<Decision title="El pedido se cierra en WhatsApp, no con un carrito de pago" tradeoff="La tienda confirma cada pedido a mano.">
+
+Las clientas ya compraban por WhatsApp y la tienda quería seguir hablando con ellas. El catálogo les ahorra la parte tediosa: el mensaje llega con artículos, colores, cantidades, precios y forma de entrega ya escritos.
+
+</Decision>
+
+<Decision title="Un panel que se parece a SICAR" tradeoff="Menos libertad de diseño en el panel.">
+
+La dueña ya sabía usar SICAR. Usar sus palabras (Artículo, Código, Departamento, Existencia) y sus atajos hizo que capturar en el panel nuevo no fuera aprender otro sistema.
+
+</Decision>
+
+<Decision title="La unidad de venta decide todo" tradeoff="Cada pantalla tiene que respetar una regla más.">
+
+Una sola regla define el precio, el paso del contador y el mínimo según se venda por metro, pieza, par o bolsa. Así un botón nunca se pide "a medias" y la tela siempre se corta en medios metros.
+
+</Decision>
+
+## La parte difícil
+
+**En una tienda de telas, el color es el producto.** Si la foto sale más pálida o más rosa de lo que es, la clienta pide el color equivocado.
+
+Recortar las fotos en el navegador, que es lo normal, las recomprime y les quita el perfil de color, y en iPhone además baja la resolución. Por eso el panel no recorta: el navegador manda la foto original con un rectángulo, y el corte se hace en el servidor sobre la foto completa, sin tocar el color.
+
+El fondo blanco del catálogo tampoco altera la foto. Se calcula una máscara por foto a partir de su propio histograma, sin IA, y se pinta encima. Revisando a ojo las 584 fotos de producción salieron tres casos donde no servía (fondos no negros, productos oscuros y mates, y cuencos o bolsitas transparentes), y cada uno tiene su regla.
+
+## Resultados
+
+<Metrics>
+  <Metric label="Pedidos por WhatsApp / semana" value="[TODO: Carlo]" note="Lo cuenta el panel en Uso, solo en producción." />
+  <Metric label="Artículos publicados" value="[TODO: Carlo]" />
+  <Metric label="Fotos revisadas una por una para el fondo blanco" value="584" note="Todas las de producción en noviembre de 2026." />
+</Metrics>
+
+## Stack
+
+<Stack>
+
+- Next.js
+- TypeScript
+- Tailwind CSS
+- Supabase (Postgres, Storage, Auth)
+- sharp
+- Vercel
+
+</Stack>
+
+<CTA />

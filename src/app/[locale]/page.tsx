@@ -5,6 +5,7 @@ import { About } from "@/components/home/about";
 import { Contact } from "@/components/home/contact";
 import { Hero } from "@/components/home/hero";
 import { MoreProjects } from "@/components/home/more-projects";
+import { Pricing } from "@/components/home/pricing";
 import { Process } from "@/components/home/process";
 import { SelectedWork } from "@/components/home/selected-work";
 import { Services } from "@/components/home/services";
@@ -50,7 +51,7 @@ export default async function HomePage({ params }: Props) {
     worksFor: { "@type": "Organization", name: site.company.name, url: site.company.url },
     affiliation: { "@type": "CollegeOrUniversity", name: "UPIIZ-IPN" },
     address: { "@type": "PostalAddress", addressCountry: "MX" },
-    knowsAbout: ["AI agents", "Workflow automation", "n8n", "Supabase", "Next.js", "RAG"],
+    knowsAbout: ["Web development", "WhatsApp automation", "AI agents", "n8n", "Supabase", "Next.js"],
     ...(sameAsLinks().length ? { sameAs: sameAsLinks() } : {}),
   };
 
@@ -61,6 +62,7 @@ export default async function HomePage({ params }: Props) {
       <SelectedWork work={work} />
       <MoreProjects />
       <Services />
+      <Pricing />
       <Process />
       <About />
       <Contact />

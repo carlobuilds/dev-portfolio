@@ -1,0 +1,101 @@
+---
+title: "Recepción de gimnasio"
+summary: "Un sistema para la recepción de un gimnasio que cobra, registra accesos y hace cortes de caja aunque se caiga el internet, y le cobra a los socios vencidos por WhatsApp."
+tags: ["Next.js", "PostgreSQL", "Funciona sin internet", "Cobranza por WhatsApp"]
+cover: ""
+order: 3
+status: "in-development"
+client: "[TODO: Carlo — nombre del gimnasio, o un nombre genérico si es confidencial]"
+year: "2026"
+role: "Diseño, desarrollo, base de datos e instalación en servidor"
+flow: ["Recepción (tablet)", "Guardado local", "Sincronización", "Panel del dueño"]
+---
+
+<Todo>Carlo — confirmar si el gimnasio ya lo usa a diario y si acepta aparecer con nombre</Todo>
+
+<TLDR>
+
+- **Qué es:** una app instalable para la recepción: cobro de membresías, accesos con lector de código, cortes de caja, cobranza por WhatsApp y un panel con los ingresos del día y del mes.
+- **Para quién:** <Todo>Carlo — el gimnasio y cómo cobraba antes</Todo>
+- **Resultado:** <Todo>Carlo — número principal, p. ej. socios registrados o cobros del primer mes</Todo>
+
+</TLDR>
+
+## Contexto
+
+La recepción de un gimnasio cobra membresías, revisa quién está vigente y cuadra la caja al final del turno. <Todo>Carlo — cómo se hacía antes en este gimnasio</Todo>
+
+## El problema
+
+Si el sistema deja de funcionar cuando se cae el internet, la recepción vuelve a la libreta, y lo de la libreta nunca llega al sistema. Además el dinero necesitaba reglas: que recepción no pudiera cobrar otro precio, cambiar un vencimiento o borrar un cobro.
+
+## Arquitectura
+
+```mermaid
+flowchart LR
+  accTitle: Arquitectura de la recepción
+  accDescr: La recepción trabaja sobre una copia local en el navegador. Cada cambio entra a una cola que se envía al servidor cuando hay conexión. El servidor guarda todo en PostgreSQL, donde viven las reglas del dinero, y el panel del dueño lee de ahí.
+
+  R["Recepción<br/>tablet o computadora"] --> L[("Copia local<br/>IndexedDB")]
+  L --> Q["Cola de cambios"]
+  Q -- "cuando hay internet" --> S["Servidor<br/>Next.js"]
+  S --> DB[("PostgreSQL<br/>reglas del dinero")]
+  DB --> S
+  S --> L
+  DB --> A["Panel del dueño"]
+  classDef truth stroke-width:1.5px
+  class DB truth
+```
+
+- **Recepción.** Cobro por pasos, ticket de 58 u 80 mm, accesos escaneando la credencial, perfil del socio con todo su historial.
+- **Sin internet.** La app abre, cobra, registra accesos e inicia sesión con lo guardado en el equipo. Al volver la conexión todo se envía solo.
+- **Dueño.** Ingresos de hoy y del mes contra el mes anterior, socios por vencer y vencidos, reporte mensual en Excel, cuentas del personal y precios.
+- **Instalación.** Un servidor propio con Docker y HTTPS automático, con respaldos diarios.
+
+## Decisiones clave y trade-offs
+
+<Decision title="Funcionar primero sin internet" tradeoff="Sincronizar es la parte más difícil del sistema.">
+
+Cada cobro y cada acceso se guarda primero en el equipo de recepción. Así la recepción nunca se detiene, y nada se queda en una libreta.
+
+</Decision>
+
+<Decision title="Las reglas del dinero viven en la base de datos" tradeoff="Cambiar una regla requiere una migración, no solo cambiar una pantalla.">
+
+Recepción no puede cobrar un monto distinto al del plan, inventar vigencias ni borrar cobros, aunque alguien llame al servidor directamente. Las anulaciones las hace solo el dueño, con motivo, y quedan registradas.
+
+</Decision>
+
+<Decision title="Cobranza por WhatsApp, uno por uno" tradeoff="Alguien tiene que tocar enviar en cada mensaje.">
+
+Mandar mensajes masivos desde un número de negocio arriesga que WhatsApp lo bloquee. El sistema arma la lista de vencidos y el mensaje, y registra quién mandó cada recordatorio y cuándo.
+
+</Decision>
+
+## La parte difícil
+
+**Que dos equipos sin internet no se pisen al reconectarse.** Cada cambio guardado en recepción entra a una cola que se envía por lotes. En el servidor cada registro se aplica por separado, y la respuesta dice si quedó guardado, si nunca va a poder guardarse (y por qué) o si hay que reintentar, así que un registro con problemas no detiene a los demás. Para bajar cambios, cada tabla se lee por páginas con un cursor, y ningún cambio se salta aunque lleguen varios con la misma hora.
+
+## Resultados
+
+<Metrics>
+  <Metric label="Socios registrados" value="[TODO: Carlo]" />
+  <Metric label="Cobros registrados en el primer mes" value="[TODO: Carlo]" />
+  <Metric label="Cortes de caja con diferencia" value="[TODO: Carlo]" />
+</Metrics>
+
+## Stack
+
+<Stack>
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- IndexedDB (Dexie)
+- PostgreSQL (seguridad por filas y triggers)
+- Docker · Caddy
+
+</Stack>
+
+<CTA />

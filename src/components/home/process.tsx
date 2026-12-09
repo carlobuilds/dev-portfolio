@@ -10,7 +10,7 @@ export async function Process() {
   const steps = t.raw("steps") as Step[];
 
   return (
-    <Section id="process" index="03" eyebrow={t("eyebrow")} title={t("title")}>
+    <Section id="process" index="04" eyebrow={t("eyebrow")} title={t("title")}>
       <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {steps.map((step, index) => (
           <li

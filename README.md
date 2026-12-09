@@ -1,6 +1,6 @@
 # Carlo — portfolio
 
-Personal portfolio built from [`docs/PORTFOLIO_SPEC.md`](docs/PORTFOLIO_SPEC.md). Live at **https://carlogarza.dev** — English at `/`, Spanish at `/es`.
+Personal portfolio built from [`docs/PORTFOLIO_SPEC.md`](docs/PORTFOLIO_SPEC.md). Live at **https://carlogarza.dev** — Spanish at `/` (the site targets Mexican clients first; see §0 of the spec), English at `/en`.
 
 **Stack:** Next.js 16 (App Router, standalone output) · TypeScript · Tailwind CSS 4 · MDX (`next-mdx-remote`) · next-intl · Mermaid · Docker + Traefik on a VPS · optional cookieless analytics (Umami or Plausible).
 
@@ -95,6 +95,11 @@ Content that is **optional and simply not there** is an empty string (`""`) and 
 
 `npm run build` runs `scripts/check-todos.mjs` first and **fails while any placeholder remains** in `content/`, `messages/` or `src/config/`, so a production image can't show them. To build a local preview anyway: `ALLOW_TODOS=1 npm run build`. The Docker image never sets it.
 
+## Required before the next deploy
+
+- [ ] WhatsApp number → `links.whatsapp` in `src/config/site.ts` (the main CTA)
+- [ ] Price ranges in MXN and USD → `pricing.items[].range` in `messages/*.json`
+
 ## Worth adding after launch
 
 None of these block a deploy; each one makes the site sell better.
@@ -102,9 +107,7 @@ None of these block a deploy; each one makes the site sell better.
 - [ ] Umami Website ID → `UMAMI_WEBSITE_ID` in the server's `.env` ([docs/DEPLOY.md](docs/DEPLOY.md#analítica-umami-opcional))
 - [ ] HanamiBot telemetry — conversations resolved without a human and response time. The bot's telemetry tables collect them (its Postgres was unreachable on 2026-09-30); add `<Metric>`s with the date range in `note`. Bookings after 2026-08-21 live in Corebase, not Airtable
 - [ ] HanamiBot screenshots or a short video (a real, anonymized conversation) → `<Figure>`
-- [ ] AutoJob: time from posting to alert, and real monthly LLM cost once the AI layer ships
 - [ ] Ápice: leads per division and contact-form conversion (Umami)
-- [ ] Screenshots of Corebase → `cover` / `<Figure>`
 
 ## Deploy (VPS)
 

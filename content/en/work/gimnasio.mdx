@@ -1,0 +1,101 @@
+---
+title: "Gym front desk"
+summary: "A front-desk system for a gym that takes payments, logs check-ins and closes the cash drawer even when the internet is down, and follows up with expired members on WhatsApp."
+tags: ["Next.js", "PostgreSQL", "Works offline", "WhatsApp collections"]
+cover: ""
+order: 3
+status: "in-development"
+client: "[TODO: Carlo — gym name, or a generic name if confidential]"
+year: "2026"
+role: "Design, development, database and server setup"
+flow: ["Front desk (tablet)", "Saved locally", "Sync", "Owner dashboard"]
+---
+
+<Todo>Carlo — confirm whether the gym uses it daily and agrees to appear by name</Todo>
+
+<TLDR>
+
+- **What:** an installable app for the front desk: membership payments, check-ins with a barcode scanner, cash closing, WhatsApp collections and a dashboard with today's and this month's revenue.
+- **For:** <Todo>Carlo — the gym and how it handled payments before</Todo>
+- **Result:** <Todo>Carlo — headline number, e.g. members registered or payments in the first month</Todo>
+
+</TLDR>
+
+## Context
+
+A gym's front desk takes membership payments, checks who is current and balances the cash drawer at the end of each shift. <Todo>Carlo — how this gym did it before</Todo>
+
+## The problem
+
+If the system stops working when the internet drops, the front desk goes back to a notebook, and what's in the notebook never reaches the system. Money also needed rules: the front desk shouldn't be able to charge a different price, change an expiration date or delete a payment.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  accTitle: Front desk architecture
+  accDescr: The front desk works on a local copy in the browser. Every change goes into a queue that is sent to the server when there is a connection. The server stores everything in PostgreSQL, where the money rules live, and the owner's dashboard reads from there.
+
+  R["Front desk<br/>tablet or computer"] --> L[("Local copy<br/>IndexedDB")]
+  L --> Q["Change queue"]
+  Q -- "when online" --> S["Server<br/>Next.js"]
+  S --> DB[("PostgreSQL<br/>money rules")]
+  DB --> S
+  S --> L
+  DB --> A["Owner dashboard"]
+  classDef truth stroke-width:1.5px
+  class DB truth
+```
+
+- **Front desk.** Step-by-step payments, 58 or 80 mm receipts, check-ins by scanning the member card, and a member profile with the full history.
+- **Offline.** The app opens, takes payments, logs check-ins and signs in with what's stored on the device. When the connection comes back, everything is sent on its own.
+- **Owner.** Today's and this month's revenue against last month, members about to expire and expired, a monthly Excel report, staff accounts and prices.
+- **Hosting.** A dedicated server with Docker and automatic HTTPS, with daily backups.
+
+## Key decisions & trade-offs
+
+<Decision title="Offline first" tradeoff="Sync is the hardest part of the system.">
+
+Every payment and check-in is saved on the front-desk device first. The front desk never stops, and nothing is left in a notebook.
+
+</Decision>
+
+<Decision title="Money rules live in the database" tradeoff="Changing a rule takes a migration, not just a screen change.">
+
+The front desk can't charge a different amount than the plan, invent a validity period or delete a payment, even if someone calls the server directly. Only the owner can void a payment, with a reason, and it stays on record.
+
+</Decision>
+
+<Decision title="WhatsApp collections, one at a time" tradeoff="Someone has to tap send on each message.">
+
+Bulk messages from a business number risk getting it banned by WhatsApp. The system builds the list of expired members and the message, and records who sent each reminder and when.
+
+</Decision>
+
+## The hard part
+
+**Two offline devices must not overwrite each other when they reconnect.** Every change saved at the front desk goes into a queue that is sent in batches. On the server each record is applied separately, and the response says whether it was saved, whether it can never be saved (and why) or whether to retry, so one bad record doesn't block the rest. To pull changes, each table is read in pages with a cursor, so no change is skipped even when several share the same timestamp.
+
+## Results
+
+<Metrics>
+  <Metric label="Members registered" value="[TODO: Carlo]" />
+  <Metric label="Payments recorded in the first month" value="[TODO: Carlo]" />
+  <Metric label="Cash closings with a difference" value="[TODO: Carlo]" />
+</Metrics>
+
+## Stack
+
+<Stack>
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- IndexedDB (Dexie)
+- PostgreSQL (row-level security and triggers)
+- Docker · Caddy
+
+</Stack>
+
+<CTA />
