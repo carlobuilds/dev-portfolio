@@ -1,0 +1,71 @@
+---
+title: "Mariposa"
+summary: "Cada nota enciende una parte del cuerpo. Al subir la Dispersión, el sonido se rompe en granos y el cuerpo se vuelve alas."
+pitch: "Un instrumento para Logic Pro que se deshace en mariposas."
+touch: "Deshazla."
+fact: "Todavía no sale, pero ya se puede tocar en el navegador."
+kind: "own"
+url: "https://mariposa.carlogarza.dev"
+urlLabel: "Tocar Mariposa"
+tags: ["Audio Unit", "C++", "WebAssembly", "WebGL"]
+cover: ""
+order: 2
+status: "in-development"
+client: "Mariposa"
+year: "2026"
+role: "La idea, el sonido, la imagen y el código"
+flow: ["Una nota", "Se corta en granos", "Sube la Dispersión", "Mariposas"]
+---
+
+<TLDR>
+
+- **Qué es:** un sintetizador granular para Logic Pro, en Mac.
+- **Estado:** en desarrollo. El precio y la fecha todavía no se anuncian.
+- **Dónde se toca:** en [mariposa.carlogarza.dev](https://mariposa.carlogarza.dev), desde el navegador.
+
+</TLDR>
+
+## Cómo suena
+
+Un sintetizador granular corta el sonido en pedazos de milésimas de segundo, los granos, y los suelta otra vez en otro momento, tono y lugar.
+
+Mariposa tiene dos voces, seda y aliento, y una perilla pasa de una a la otra. Con la Dispersión abajo suena la nota limpia. Al subirla, cada nota se deshace.
+
+Su hermana, Textura, hace lo mismo con una pista que ya grabaste.
+
+## Cómo se ve
+
+El sonido se ve en un cuerpo hecho de puntos de luz, cruzado por tres ejes. Los graves encienden los pies y los agudos la cabeza. Al subir la Dispersión, cada punto vuela por el eje que le queda más cerca.
+
+El vuelo es una ecuación:
+
+```text
+r(τ) = p + v τ e
+     + (e^(−λτ) − 1) q
+     + A (1 − e^(−κτ)) sin(ωτ + φ) n
+```
+
+`p` es el lugar del punto en el cuerpo, `e` el eje por el que sale, `q` la distancia a ese eje y `n` la dirección en la que se mece. Las partículas de [la portada](/#mariposa) usan la misma.
+
+## Un solo motor
+
+El motor de sonido está escrito en C++. En Logic corre como Audio Unit, y también hay versión VST3. Para la página se compila a WebAssembly, así que lo que suena en el navegador es el mismo motor del plugin.
+
+## Lo que falta
+
+Probarla en Ableton Live y en Mac con Intel, y decidir la fecha.
+
+## Hecho con
+
+<Stack>
+
+- C++
+- WebAssembly
+- Web Audio
+- WebGL
+- Audio Unit
+- VST3
+
+</Stack>
+
+<CTA />

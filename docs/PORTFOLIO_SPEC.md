@@ -4,15 +4,27 @@
 
 ---
 
-## 0. Cambio de enfoque (diciembre 2026) — manda sobre lo de abajo
+## 0. Enfoque actual (23 de diciembre de 2026). Manda sobre todo lo de abajo
 
-Decisión de Carlo: **en esta etapa el sitio busca clientes freelance en México** (para financiar la LLC en EE. UU.); EE. UU. viene después.
+Decisión de Carlo: **el sitio lo presenta como founder y desarrollador de ideas, no como vendedor.**
+
+- **Ápice y Mariposa van primero** y con más peso. Los sistemas para clientes van después, como trabajo hecho.
+- **Sin servicios, precios ni proceso de venta.** Quien busca algo para su negocio va a apicehq.com, desde Contacto.
+- **Textos cortos.** Sin em dashes, sin eslóganes y sin relleno.
+- La portada es una sola nube de partículas que toma la forma de cada proyecto. Mariposa usa la figura, los ejes y la ecuación del instrumento real.
+- Español en `/`, inglés en `/en`. El contacto principal es el correo; WhatsApp es opcional (`site.links.whatsapp`).
+- GitHub: `carlobuilds`.
+- El catálogo de telas y el gimnasio salen sin nombre hasta que los clientes den permiso.
+
+### Enfoque anterior (9 de diciembre de 2026), ya sin efecto
+
+El sitio buscaba clientes freelance en México:
 
 - **Español es el idioma por defecto** (`/`); inglés en `/en`.
 - **CTA principal: WhatsApp** con mensaje prellenado (`site.links.whatsapp`). Agendar llamada queda como opción secundaria en Contacto.
 - **Sección de Precios con rangos** (`messages/*.json` → `pricing`), a propósito: para empezar a vender y filtrar curiosos. Los montos los pone Carlo.
 - **Fuera:** Corebase y AutoJob.
-- **Casos de estudio:** Hanami, Telas La Jalisciense (catálogo), Gimnasio (recepción), Di Verano Bakery y Ápice. Ordenados por tipo de negocio, no por "AI engineer primero".
+- **Casos de estudio:** Hanami, un catálogo de telas, Gimnasio (recepción), Di Verano Bakery y Ápice. Ordenados por tipo de negocio, no por "AI engineer primero".
 - El copy le habla a dueños de negocio, no a hiring managers.
 
 ## 1. Objetivo

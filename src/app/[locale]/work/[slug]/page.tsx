@@ -3,7 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { ArrowIcon } from "@/components/button-link";
+import { ArrowIcon, ButtonLink } from "@/components/button-link";
 import { Container } from "@/components/container";
 import { StatusBadge } from "@/components/status-badge";
 import { TagList } from "@/components/tag";
@@ -65,10 +65,9 @@ export default async function WorkPage({ params }: Props) {
   const { meta } = entry;
   const position = allWork.findIndex((work) => work.slug === slug);
   const next = allWork[(position + 1) % allWork.length];
-  const client = meta.client === "internal" ? tWork("internal") : meta.client;
 
   const facts = [
-    { label: tWork("client"), value: client },
+    ...(meta.kind === "client" ? [{ label: tWork("client"), value: meta.client }] : []),
     { label: tWork("year"), value: meta.year },
     ...(meta.role ? [{ label: tWork("role"), value: meta.role }] : []),
   ];
@@ -103,7 +102,13 @@ export default async function WorkPage({ params }: Props) {
               </div>
             ))}
           </dl>
-          <div className="mt-8">
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-5">
+            {meta.url && meta.urlLabel ? (
+              <ButtonLink href={meta.url} external size="lg">
+                {meta.urlLabel}
+                <ArrowIcon direction="up-right" />
+              </ButtonLink>
+            ) : null}
             <TagList tags={meta.tags} label={t("stack")} />
           </div>
         </Container>

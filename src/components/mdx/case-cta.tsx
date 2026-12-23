@@ -4,11 +4,10 @@ import { ArrowIcon, ButtonLink } from "../button-link";
 
 export async function CaseCTA() {
   const [t, tCta] = await Promise.all([getTranslations("case.cta"), getTranslations("cta")]);
-  const cta = primaryCta(t("whatsappMessage"));
+  const cta = primaryCta();
   return (
     <aside className="mt-16! rounded-2xl border border-accent/40 bg-bg-elev p-6 md:p-8">
-      <p className="text-2xl font-semibold tracking-tight text-fg">{t("title")}</p>
-      <p className="mt-2 max-w-xl text-fg-muted">{t("body")}</p>
+      <p className="font-display text-3xl leading-tight text-fg">{t("title")}</p>
       <div className="mt-6">
         <ButtonLink href={cta.href} external={cta.external}>
           {tCta(cta.kind)}

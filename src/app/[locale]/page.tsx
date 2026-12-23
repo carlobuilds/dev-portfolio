@@ -4,10 +4,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Experience } from "@/components/experience";
 import { About } from "@/components/home/about";
 import { Contact } from "@/components/home/contact";
-import { MoreProjects } from "@/components/home/more-projects";
-import { Pricing } from "@/components/home/pricing";
-import { Process } from "@/components/home/process";
-import { Services } from "@/components/home/services";
 import { JsonLd } from "@/components/json-ld";
 import { isTodo, site } from "@/config/site";
 import { getPathname } from "@/i18n/navigation";
@@ -50,7 +46,7 @@ export default async function HomePage({ params }: Props) {
     worksFor: { "@type": "Organization", name: site.company.name, url: site.company.url },
     affiliation: { "@type": "CollegeOrUniversity", name: "UPIIZ-IPN" },
     address: { "@type": "PostalAddress", addressCountry: "MX" },
-    knowsAbout: ["Web development", "WhatsApp automation", "AI agents", "n8n", "Supabase", "Next.js"],
+    knowsAbout: ["Software", "AI agents", "Audio software", "Creative coding", "Mathematics"],
     ...(sameAsLinks().length ? { sameAs: sameAsLinks() } : {}),
   };
 
@@ -58,10 +54,6 @@ export default async function HomePage({ params }: Props) {
     <>
       <JsonLd data={person} />
       <Experience work={work} />
-      <MoreProjects />
-      <Services />
-      <Pricing />
-      <Process />
       <About />
       <Contact />
     </>

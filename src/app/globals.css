@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * Design tokens — the single place for colors, type and spacing.
+ * Design tokens: the single place for colors, type and spacing.
  * Dark is the default theme; `data-theme="light"` on <html> switches.
  * Every text/background pair below is checked for WCAG AA (≥ 4.5:1).
  * The accent is ink, not a hue: on the home page only the projects bring color.

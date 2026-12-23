@@ -4,21 +4,16 @@ export type PrimaryCta = {
   href: string;
   external: boolean;
   /** What the button does, which decides its label. */
-  kind: "whatsapp" | "booking" | "email" | "contact";
+  kind: "whatsapp" | "email" | "contact";
 };
 
 /**
- * Where the main call to action points: WhatsApp with a prefilled message
- * (the message is translatable copy, so callers pass it in), otherwise the
- * booking link, otherwise an email, otherwise the contact section.
- * Label it with `cta.<kind>` from messages.
+ * How to write to Carlo: WhatsApp when there is a number, otherwise an email,
+ * otherwise the contact section. Label it with `cta.<kind>` from messages.
  */
-export function primaryCta(whatsappMessage?: string): PrimaryCta {
-  if (whatsappMessage && !isTodo(site.links.whatsapp)) {
-    return { href: whatsappHref(whatsappMessage), external: true, kind: "whatsapp" };
-  }
-  if (!isTodo(site.links.booking)) {
-    return { href: site.links.booking, external: true, kind: "booking" };
+export function primaryCta(): PrimaryCta {
+  if (!isTodo(site.links.whatsapp)) {
+    return { href: `https://wa.me/${site.links.whatsapp.replace(/\D/g, "")}`, external: true, kind: "whatsapp" };
   }
   if (!isTodo(site.links.email)) {
     return { href: `mailto:${site.links.email}`, external: false, kind: "email" };
@@ -55,14 +50,9 @@ export function contactLinks() {
   ].filter((link) => link.href || isPlaceholder(link.value));
 }
 
-/** Secondary option next to WhatsApp: the booking link, when there is one. */
+/** Second option: the booking link, when there is one. */
 export function bookingLink(): string | null {
   return isTodo(site.links.booking) ? null : site.links.booking;
-}
-
-function whatsappHref(message: string) {
-  const number = site.links.whatsapp.replace(/\D/g, "");
-  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
 
 export function sameAsLinks(): string[] {

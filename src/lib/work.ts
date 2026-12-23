@@ -23,14 +23,19 @@ export type WorkMeta = {
   pitch: string;
   /** Invitation to touch the particles on the home page. */
   touch?: string;
-  /** One real, verifiable figure. Left out when there is none. */
+  /** One real, verifiable fact. Left out when there is none. */
   fact?: string;
+  /** Carlo's own ("own") or made for someone else ("client"). His go first and bigger. */
+  kind: "own" | "client";
+  /** Public address of the project, and the button that opens it. */
+  url?: string;
+  urlLabel?: string;
   tags: string[];
   /** Path to an image in /public. No page shows it right now. */
   cover: string;
   order: number;
   status: WorkStatus;
-  /** Client name, or "internal" for internal tools. */
+  /** Who it was made for. Only shown for client work. */
   client: string;
   year: string;
   role?: string;
@@ -117,6 +122,9 @@ function parseFrontmatter(
     fail("status", '"production" or "in-development"');
   }
 
+  const kind = str("kind");
+  if (kind !== "own" && kind !== "client") fail("kind", '"own" or "client"');
+
   const order = Number(data.order);
   if (!Number.isFinite(order)) fail("order", "a number");
 
@@ -127,6 +135,9 @@ function parseFrontmatter(
     pitch: str("pitch"),
     touch: str("touch", true) || undefined,
     fact: str("fact", true) || undefined,
+    kind: kind as WorkMeta["kind"],
+    url: str("url", true) || undefined,
+    urlLabel: str("urlLabel", true) || undefined,
     tags: list("tags"),
     cover: str("cover", true),
     order,

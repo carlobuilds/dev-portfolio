@@ -1,5 +1,5 @@
 /**
- * Cookieless, privacy-friendly analytics — no consent banner needed.
+ * Cookieless, privacy-friendly analytics, so no consent banner is needed.
  *
  * Nothing is loaded unless one of these is set at build time (pages are
  * prerendered, so the values are baked into the HTML):

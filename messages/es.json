@@ -1,19 +1,18 @@
 {
   "meta": {
-    "title": "Carlo — Páginas web, catálogos con pedidos por WhatsApp y sistemas a la medida para negocios en México",
-    "titleTemplate": "%s — Carlo",
-    "description": "Construyo páginas web, catálogos con pedidos por WhatsApp, asistentes con IA y sistemas a la medida para negocios en México.",
-    "ogTagline": "Páginas web, pedidos por WhatsApp y sistemas a la medida",
-    "jobTitle": "Desarrollo web y automatización",
-    "caseStudy": "Caso de estudio"
+    "title": "Carlo, founder y desarrollador de ideas",
+    "titleTemplate": "%s | Carlo",
+    "description": "Co-fundé Ápice HQ y estoy haciendo Mariposa, un instrumento para Logic Pro que se deshace en mariposas. Zacatecas, México.",
+    "jobTitle": "Founder y desarrollador de ideas",
+    "caseStudy": "Proyecto"
   },
   "nav": {
     "skipToContent": "Saltar al contenido",
-    "home": "Carlo — inicio",
+    "home": "Carlo, inicio",
     "primary": "Principal",
-    "work": "Proyectos",
-    "services": "Servicios",
-    "process": "Proceso",
+    "apice": "Ápice",
+    "mariposa": "Mariposa",
+    "clients": "Clientes",
     "about": "Sobre mí",
     "contact": "Contacto",
     "language": "Idioma",
@@ -21,22 +20,18 @@
     "localeNames": {
       "en": "English",
       "es": "Español"
-    },
-    "pricing": "Precios"
+    }
   },
   "hero": {
     "name": "Carlo",
-    "headline": "Páginas web, catálogos con pedidos por WhatsApp y sistemas a la medida para negocios en México.",
-    "subline": "Desarrollo web y automatización · Co-founder de Ápice HQ · México (GMT-6)",
-    "pricesCta": "Ver precios",
+    "headline": "Founder y desarrollador de ideas.",
+    "subline": "Co-fundé Ápice HQ y estoy haciendo Mariposa, desde Zacatecas, México.",
     "touch": "Tócalo."
   },
   "experience": {
     "open": "Abrir el cofre",
     "close": "Cerrar el cofre",
     "system": "Cómo funciona {project}",
-    "wantOne": "Quiero algo así",
-    "wantOneMessage": "Hola Carlo, vi {project} en tu portafolio y quiero algo así para mi negocio.",
     "offline": {
       "cut": "Quitar el internet",
       "restore": "Regresar el internet",
@@ -47,177 +42,58 @@
     }
   },
   "work": {
-    "eyebrow": "Proyectos seleccionados",
-    "readCase": "Leer el caso",
+    "own": "Proyectos propios",
+    "clients": "Hecho para clientes",
+    "read": "Leer más",
     "status": {
       "production": "En producción",
       "in-development": "En desarrollo"
     },
-    "internal": "Herramienta interna",
+    "internal": "Proyecto propio",
     "client": "Cliente",
     "year": "Año",
-    "role": "Rol",
-    "statusLabel": "Estado"
-  },
-  "moreProjects": {
-    "eyebrow": "Más proyectos",
-    "externalLink": "Visitar",
-    "items": [
-      {
-        "title": "Pipeline de prospección",
-        "description": "Scraping de Google Maps con Apify y n8n para armar listas de prospección B2B local.",
-        "tags": [
-          "Apify",
-          "n8n",
-          "Google Maps"
-        ],
-        "href": ""
-      }
-    ]
-  },
-  "services": {
-    "eyebrow": "Qué construyo",
-    "title": "Lo que tu negocio necesita para vender y operar mejor, hecho para aguantar el día a día.",
-    "items": [
-      {
-        "title": "Páginas web que venden",
-        "channels": "Sitio · Google · Redes",
-        "description": "Una página rápida en el celular que responde lo que tus clientes siempre preguntan (precios, horarios, ubicación) y los manda directo a WhatsApp. Lista para aparecer en Google cuando te buscan en tu ciudad."
-      },
-      {
-        "title": "Catálogos y sistemas a la medida",
-        "channels": "Catálogo · Inventario · Cobros",
-        "description": "Tu catálogo en línea con pedidos por WhatsApp, inventario, cobros o control de acceso: un sistema hecho para cómo trabaja tu negocio, con un panel que tu equipo sí puede usar."
-      },
-      {
-        "title": "Asistentes de WhatsApp y automatización",
-        "channels": "WhatsApp · Instagram · n8n",
-        "description": "Un asistente que contesta dudas y agenda citas con tus precios y horarios reales, y tareas repetitivas que se hacen solas. Con alertas para saber cuándo algo falla, antes que tus clientes."
-      }
-    ]
-  },
-  "pricing": {
-    "eyebrow": "Precios",
-    "title": "Rangos claros desde el principio, para que sepas si te conviene antes de escribirme.",
-    "rangeLabel": "Rango:",
-    "items": [
-      {
-        "title": "Página web para tu negocio",
-        "example": "Como Hanami Hair Studio o Di Verano Bakery",
-        "includes": [
-          "Diseño a la medida, rápida en celular",
-          "Botón directo a WhatsApp y ubicación en Google Maps",
-          "Configuración para aparecer en búsquedas locales"
-        ],
-        "range": "[TODO: Carlo — rango en MXN, p. ej. $X–$Y]"
-      },
-      {
-        "title": "Catálogo con pedidos por WhatsApp",
-        "example": "Como el catálogo de Telas La Jalisciense",
-        "includes": [
-          "Catálogo con fotos, precios, colores y buscador",
-          "El cliente arma su pedido y lo manda por WhatsApp",
-          "Panel para que tu equipo capture productos y precios"
-        ],
-        "range": "[TODO: Carlo — rango en MXN]"
-      },
-      {
-        "title": "Sistema a la medida",
-        "example": "Como la recepción del gimnasio: cobros, accesos y cortes de caja",
-        "includes": [
-          "Inventario, cobros, clientes o lo que tu operación necesite",
-          "Usuarios con permisos (dueño, empleados)",
-          "Funciona en tablet, celular y computadora"
-        ],
-        "range": "[TODO: Carlo — rango en MXN]"
-      },
-      {
-        "title": "Asistente de WhatsApp con IA",
-        "example": "Como HanamiBot, que contesta y agenda citas",
-        "includes": [
-          "Responde con tus precios, horarios y políticas reales",
-          "Agenda citas o toma pedidos",
-          "Alertas y revisión de calidad desde el primer día"
-        ],
-        "range": "[TODO: Carlo — rango en MXN, y mensualidad si aplica]"
-      }
-    ],
-    "note": "Precios en pesos mexicanos. El precio exacto depende de lo que necesites y te lo doy por escrito antes de empezar.",
-    "cta": "Cotizar mi proyecto",
-    "whatsappMessage": "Hola Carlo, vi tus precios y quiero cotizar un proyecto."
-  },
-  "process": {
-    "eyebrow": "Cómo trabajo",
-    "title": "Primero entiendo cómo trabaja tu negocio. Después construyo, y me quedo para que siga funcionando.",
-    "steps": [
-      {
-        "title": "Descubrimiento",
-        "description": "Mapeamos el proceso, los sistemas involucrados y qué significa \"funcionar\" en números antes de construir nada."
-      },
-      {
-        "title": "Prototipo",
-        "description": "Una versión pequeña que funciona con tus datos reales, para decidir sobre algo que puedes probar — no sobre una presentación."
-      },
-      {
-        "title": "Producción, con QA y monitoreo",
-        "description": "Alertas de errores, logs y una revisión periódica de calidad desde el primer día. Los agentes fallan en silencio; hay que verlo antes que tus clientes.",
-        "highlight": true
-      },
-      {
-        "title": "Mantenimiento",
-        "description": "Sigo monitoreando, corrigiendo y mejorando el sistema conforme cambia tu negocio."
-      }
-    ],
-    "highlightHref": "/work/hanami#qa-y-monitoreo",
-    "highlightNote": "Mira cómo funcionó en el caso de Hanami."
+    "role": "Lo que hice"
   },
   "about": {
     "eyebrow": "Sobre mí",
-    "title": "Hola, soy Carlo.",
+    "title": "Soy Carlo.",
     "photoAlt": "Retrato de Carlo",
     "bio": [
-      "Estudio Ingeniería en Inteligencia Artificial en la UPIIZ-IPN y soy co-founder de Ápice HQ, donde lidero Ápice Infra — la parte de infraestructura digital, automatización e IA de la empresa.",
-      "Lo que me interesa es la parte de la IA que viene después del demo: agentes que aguantan con clientes reales, con código donde un modelo no debería adivinar y alertas para que las fallas no pasen en silencio. También estudio las matemáticas que hay debajo — álgebra lineal, cálculo, matemáticas discretas — y me gusta conectarlas con lo que construyo. Lo que sigue: seguir construyendo agentes y automatizaciones para negocios que dependen de ellos todos los días."
+      "Estudio Ingeniería en Inteligencia Artificial en la UPIIZ-IPN y dirijo Ápice Infra, la parte de sistemas de la empresa que co-fundé.",
+      "Me gusta conectar las matemáticas con lo que construyo. En Mariposa, el vuelo de cada ala sale de una ecuación."
     ]
   },
   "contact": {
     "eyebrow": "Contacto",
-    "title": "¿Qué te gustaría que tu negocio hiciera solo?",
-    "description": "Escríbeme por WhatsApp qué necesitas. Te digo qué haría, cuánto costaría y cuánto tardaría. Si no te conviene, también te lo digo.",
+    "title": "¿Tienes una idea?",
+    "business": "Si buscas algo para tu negocio, eso lo hacemos en <link>Ápice</link>.",
     "email": "Email",
     "linkedin": "LinkedIn",
-    "github": "GitHub",
-    "timezone": "México · GMT-6 · Español e inglés"
+    "github": "GitHub"
   },
   "case": {
     "back": "Todos los proyectos",
     "onThisPage": "En esta página",
-    "tldr": "TL;DR",
+    "tldr": "En corto",
     "decision": "Decisión",
-    "tradeoff": "Trade-off",
-    "stack": "Stack",
-    "metricPending": "Pendiente",
+    "tradeoff": "A cambio",
+    "stack": "Hecho con",
     "diagramLoading": "Generando diagrama…",
     "diagramError": "No se pudo generar el diagrama. Código fuente:",
-    "nextCase": "Siguiente caso",
+    "nextCase": "Siguiente",
     "cta": {
-      "title": "¿Necesitas algo así para tu negocio?",
-      "body": "Cuéntame cómo trabajas hoy y te digo con honestidad qué te conviene construir, cuánto costaría y cuánto tardaría.",
-      "whatsappMessage": "Hola Carlo, vi uno de tus proyectos y quiero algo parecido para mi negocio."
+      "title": "¿Tienes una idea parecida?"
     }
   },
   "cta": {
-    "whatsapp": "Cotizar por WhatsApp",
-    "whatsappShort": "WhatsApp",
+    "whatsapp": "Escríbeme por WhatsApp",
     "booking": "Agendar llamada",
     "email": "Escríbeme",
-    "contact": "Contacto",
-    "whatsappMessage": "Hola Carlo, vi tu portafolio y quiero cotizar un proyecto."
+    "contact": "Contacto"
   },
   "footer": {
-    "tagline": "Páginas web, catálogos, sistemas a la medida y automatización para negocios en México.",
-    "rights": "© {year} Carlo",
-    "source": "Hecho con Next.js, Tailwind CSS y MDX."
+    "tagline": "Founder y desarrollador de ideas.",
+    "rights": "© {year} Carlo"
   },
   "notFound": {
     "title": "Página no encontrada",

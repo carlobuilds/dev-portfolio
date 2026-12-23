@@ -1,0 +1,71 @@
+---
+title: "Mariposa"
+summary: "Every note lights up a part of the body. As Dispersion goes up, the sound breaks into grains and the body turns into wings."
+pitch: "An instrument for Logic Pro that comes apart into butterflies."
+touch: "Take it apart."
+fact: "Not released yet, but you can already play it in the browser."
+kind: "own"
+url: "https://mariposa.carlogarza.dev"
+urlLabel: "Play Mariposa"
+tags: ["Audio Unit", "C++", "WebAssembly", "WebGL"]
+cover: ""
+order: 2
+status: "in-development"
+client: "Mariposa"
+year: "2026"
+role: "The idea, the sound, the image and the code"
+flow: ["A note", "Cut into grains", "Dispersion goes up", "Butterflies"]
+---
+
+<TLDR>
+
+- **What:** a granular synthesizer for Logic Pro, on Mac.
+- **Status:** in development. Price and date are not announced yet.
+- **Where to play it:** at [mariposa.carlogarza.dev](https://mariposa.carlogarza.dev), in the browser. The page is in Spanish.
+
+</TLDR>
+
+## How it sounds
+
+A granular synthesizer cuts sound into pieces a few thousandths of a second long, the grains, and releases them again at another moment, pitch and place.
+
+Mariposa has two voices, silk and breath, and one knob moves between them. With Dispersion down you hear the clean note. Turn it up and every note comes apart.
+
+Its sister, Textura, does the same to a track you already recorded.
+
+## How it looks
+
+You see the sound in a body made of points of light, crossed by three axes. Low notes light the feet and high notes the head. As Dispersion goes up, each point flies off along the axis closest to it.
+
+The flight is an equation:
+
+```text
+r(τ) = p + v τ e
+     + (e^(−λτ) − 1) q
+     + A (1 − e^(−κτ)) sin(ωτ + φ) n
+```
+
+`p` is where the point sits in the body, `e` the axis it leaves along, `q` its distance to that axis and `n` the direction it sways in. The particles on [the home page](/#mariposa) use the same one.
+
+## One engine
+
+The sound engine is written in C++. In Logic it runs as an Audio Unit, and there is a VST3 version too. For the web page it is compiled to WebAssembly, so what plays in the browser is the plugin's own engine.
+
+## What's left
+
+Testing it in Ableton Live and on Intel Macs, and picking a date.
+
+## Made with
+
+<Stack>
+
+- C++
+- WebAssembly
+- Web Audio
+- WebGL
+- Audio Unit
+- VST3
+
+</Stack>
+
+<CTA />

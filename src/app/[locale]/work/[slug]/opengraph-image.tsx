@@ -8,7 +8,7 @@ import { getWork, getWorkSlugs } from "@/lib/work";
 
 export const size = ogSize;
 export const contentType = ogContentType;
-export const alt = `Case study by ${site.name}`;
+export const alt = `A project by ${site.name}`;
 
 export async function generateStaticParams() {
   const params = await Promise.all(
@@ -37,8 +37,8 @@ export default async function Image({
   return renderOgImage({
     eyebrow: tMeta("caseStudy"),
     title: entry.meta.title,
-    description: entry.meta.summary,
-    footer: `${site.name} — ${tMeta("jobTitle")}`,
+    description: entry.meta.pitch,
+    footer: `${site.name}, ${tMeta("jobTitle").toLowerCase()}`,
     status: { label: tStatus(entry.meta.status), live: entry.meta.status === "production" },
   });
 }

@@ -1,19 +1,18 @@
 {
   "meta": {
-    "title": "Carlo — Websites, WhatsApp ordering catalogs and custom systems for small businesses",
-    "titleTemplate": "%s — Carlo",
-    "description": "I build websites, catalogs with WhatsApp ordering, AI assistants and custom systems for small businesses.",
-    "ogTagline": "Websites, WhatsApp ordering and custom business systems",
-    "jobTitle": "Web development & automation",
-    "caseStudy": "Case study"
+    "title": "Carlo, founder and developer of ideas",
+    "titleTemplate": "%s | Carlo",
+    "description": "I co-founded Ápice HQ and I'm making Mariposa, an instrument for Logic Pro that comes apart into butterflies. Zacatecas, Mexico.",
+    "jobTitle": "Founder and developer of ideas",
+    "caseStudy": "Project"
   },
   "nav": {
     "skipToContent": "Skip to content",
-    "home": "Carlo — home",
-    "primary": "Primary",
-    "work": "Work",
-    "services": "Services",
-    "process": "Process",
+    "home": "Carlo, home",
+    "primary": "Main",
+    "apice": "Ápice",
+    "mariposa": "Mariposa",
+    "clients": "Clients",
     "about": "About",
     "contact": "Contact",
     "language": "Language",
@@ -21,207 +20,84 @@
     "localeNames": {
       "en": "English",
       "es": "Español"
-    },
-    "pricing": "Pricing"
+    }
   },
   "hero": {
     "name": "Carlo",
-    "headline": "Websites, catalogs with WhatsApp ordering and custom systems for small businesses.",
-    "subline": "Web development & automation · Co-founder of Ápice HQ · Mexico (GMT-6), working remote",
-    "pricesCta": "See pricing",
+    "headline": "Founder and developer of ideas.",
+    "subline": "I co-founded Ápice HQ and I'm making Mariposa, from Zacatecas, Mexico.",
     "touch": "Touch it."
   },
   "experience": {
     "open": "Open the hood",
     "close": "Close the hood",
     "system": "How {project} works",
-    "wantOne": "I want something like this",
-    "wantOneMessage": "Hi Carlo, I saw {project} in your portfolio and I'd like something like it for my business.",
     "offline": {
       "cut": "Cut the internet",
       "restore": "Bring it back",
       "online": "Every payment reaches the owner's dashboard.",
-      "offline": "The tablet keeps charging and saves everything.",
+      "offline": "The tablet keeps taking payments and saves everything.",
       "waiting": "Payments saved",
       "note": "Demo"
     }
   },
   "work": {
-    "eyebrow": "Selected work",
-    "readCase": "Read the case study",
+    "own": "My own projects",
+    "clients": "Made for clients",
+    "read": "Read more",
     "status": {
       "production": "In production",
       "in-development": "In development"
     },
-    "internal": "Internal tool",
+    "internal": "My own project",
     "client": "Client",
     "year": "Year",
-    "role": "Role",
-    "statusLabel": "Status"
-  },
-  "moreProjects": {
-    "eyebrow": "More projects",
-    "externalLink": "Visit",
-    "items": [
-      {
-        "title": "Lead prospecting pipeline",
-        "description": "Google Maps scraping with Apify and n8n to build lists for local B2B prospecting.",
-        "tags": [
-          "Apify",
-          "n8n",
-          "Google Maps"
-        ],
-        "href": ""
-      }
-    ]
-  },
-  "services": {
-    "eyebrow": "What I build",
-    "title": "What a business needs to sell and run better, built to hold up day to day.",
-    "items": [
-      {
-        "title": "Websites that sell",
-        "channels": "Site · Google · Social",
-        "description": "A fast mobile site that answers what customers always ask (prices, hours, location) and sends them straight to WhatsApp. Set up to show in Google when people search locally."
-      },
-      {
-        "title": "Catalogs & custom systems",
-        "channels": "Catalog · Inventory · Payments",
-        "description": "Your catalog online with WhatsApp ordering, inventory, payments or access control: a system built around how your business works, with an admin panel your team can actually use."
-      },
-      {
-        "title": "WhatsApp assistants & automation",
-        "channels": "WhatsApp · Instagram · n8n",
-        "description": "An assistant that answers questions and books appointments with your real prices and hours, and repetitive tasks that run on their own. With alerts so you know something broke before your customers do."
-      }
-    ]
-  },
-  "pricing": {
-    "eyebrow": "Pricing",
-    "title": "Clear ranges up front, so you know whether it fits before you message me.",
-    "rangeLabel": "Range:",
-    "items": [
-      {
-        "title": "Business website",
-        "example": "Like Hanami Hair Studio or Di Verano Bakery",
-        "includes": [
-          "Custom design, fast on mobile",
-          "Direct WhatsApp button and Google Maps location",
-          "Set up for local search"
-        ],
-        "range": "[TODO: Carlo — range in USD, e.g. $X–$Y]"
-      },
-      {
-        "title": "Catalog with WhatsApp ordering",
-        "example": "Like the Telas La Jalisciense catalog",
-        "includes": [
-          "Catalog with photos, prices, colors and search",
-          "Customers build an order and send it on WhatsApp",
-          "Admin panel for your team to manage products and prices"
-        ],
-        "range": "[TODO: Carlo — range in USD]"
-      },
-      {
-        "title": "Custom system",
-        "example": "Like the gym front desk: payments, check-ins and cash closing",
-        "includes": [
-          "Inventory, payments, customers or whatever your operation needs",
-          "User roles (owner, staff)",
-          "Works on tablet, phone and desktop"
-        ],
-        "range": "[TODO: Carlo — range in USD]"
-      },
-      {
-        "title": "AI WhatsApp assistant",
-        "example": "Like HanamiBot, which answers and books appointments",
-        "includes": [
-          "Answers with your real prices, hours and policies",
-          "Books appointments or takes orders",
-          "Alerts and quality review from day one"
-        ],
-        "range": "[TODO: Carlo — range in USD, plus monthly fee if any]"
-      }
-    ],
-    "note": "Prices in US dollars. The exact price depends on what you need, and you get it in writing before any work starts.",
-    "cta": "Get a quote",
-    "whatsappMessage": "Hi Carlo, I saw your pricing and I'd like a quote for a project."
-  },
-  "process": {
-    "eyebrow": "How I work",
-    "title": "First I learn how your business works. Then I build, and I stay to keep it running.",
-    "steps": [
-      {
-        "title": "Discovery",
-        "description": "We map the workflow, the systems involved and what \"working\" means in numbers before anything gets built."
-      },
-      {
-        "title": "Prototype",
-        "description": "A small working version on your real data, so decisions are made on something you can try — not on a slide."
-      },
-      {
-        "title": "Production, with QA & monitoring",
-        "description": "Error alerts, logs and a periodic QA review are built from day one. Agents fail in quiet ways; you need to see it before your customers do.",
-        "highlight": true
-      },
-      {
-        "title": "Maintenance",
-        "description": "I keep watching, fixing and improving the system as your business changes."
-      }
-    ],
-    "highlightHref": "/work/hanami#qa-and-monitoring",
-    "highlightNote": "See how this played out in the Hanami case study."
+    "role": "What I did"
   },
   "about": {
     "eyebrow": "About",
-    "title": "Hi, I'm Carlo.",
+    "title": "I'm Carlo.",
     "photoAlt": "Portrait of Carlo",
     "bio": [
-      "I'm an Artificial Intelligence Engineering student at UPIIZ-IPN and co-founder of Ápice HQ, where I lead Ápice Infra — the digital infrastructure, automation and AI side of the company.",
-      "What I care about is the part of AI that comes after the demo: agents that hold up with real customers, with code where a model shouldn't guess and alerts so failures don't stay silent. I also study the math underneath it — linear algebra, calculus, discrete math — and I like connecting it to what I build. Next, I want to keep building agents and automations for businesses that depend on them every day."
+      "I study AI Engineering at UPIIZ-IPN and run Ápice Infra, the systems side of the company I co-founded.",
+      "I like connecting math with what I build. In Mariposa, every wing flies along an equation."
     ]
   },
   "contact": {
     "eyebrow": "Contact",
-    "title": "What would you like your business to do on its own?",
-    "description": "Message me on WhatsApp with what you need. I'll tell you what I'd build, what it would cost and how long it would take. If it's not worth it for you, I'll say so.",
+    "title": "Got an idea?",
+    "business": "If you need something for your business, we do that at <link>Ápice</link>.",
     "email": "Email",
     "linkedin": "LinkedIn",
-    "github": "GitHub",
-    "timezone": "Mexico · GMT-6 · English and Spanish"
+    "github": "GitHub"
   },
   "case": {
-    "back": "All work",
+    "back": "All projects",
     "onThisPage": "On this page",
-    "tldr": "TL;DR",
+    "tldr": "In short",
     "decision": "Decision",
-    "tradeoff": "Trade-off",
-    "stack": "Stack",
-    "metricPending": "Pending",
+    "tradeoff": "The cost",
+    "stack": "Made with",
     "diagramLoading": "Rendering diagram…",
-    "diagramError": "The diagram couldn't be rendered. Source:",
-    "nextCase": "Next case study",
+    "diagramError": "Couldn't render the diagram. Source:",
+    "nextCase": "Next",
     "cta": {
-      "title": "Need something like this for your business?",
-      "body": "Tell me how you work today and I'll tell you honestly what's worth building, what it would cost and how long it would take.",
-      "whatsappMessage": "Hi Carlo, I saw one of your projects and I'd like something similar for my business."
+      "title": "Got a similar idea?"
     }
   },
   "cta": {
-    "whatsapp": "Get a quote on WhatsApp",
-    "whatsappShort": "WhatsApp",
+    "whatsapp": "Message me on WhatsApp",
     "booking": "Book a call",
-    "email": "Email me",
-    "contact": "Contact",
-    "whatsappMessage": "Hi Carlo, I saw your portfolio and I'd like a quote for a project."
+    "email": "Write to me",
+    "contact": "Contact"
   },
   "footer": {
-    "tagline": "Websites, catalogs, custom systems and automation for small businesses.",
-    "rights": "© {year} Carlo",
-    "source": "Built with Next.js, Tailwind CSS and MDX."
+    "tagline": "Founder and developer of ideas.",
+    "rights": "© {year} Carlo"
   },
   "notFound": {
     "title": "Page not found",
-    "description": "The page you're looking for doesn't exist or moved.",
+    "description": "The page you're looking for doesn't exist or has moved.",
     "home": "Back to home"
   }
 }

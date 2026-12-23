@@ -7,25 +7,33 @@
  * how slow phones get fewer particles.
  */
 
-export const FORM_IDS = ["wave", "hair", "brooch", "dumbbell", "cake", "apex"] as const;
+import { figurePoints } from "./figure";
+
+export const FORM_IDS = ["wave", "apex", "figure", "hair", "brooch", "dumbbell", "cake"] as const;
 export type FormId = (typeof FORM_IDS)[number];
 
 export type Form = {
   /** x, y, z per particle. */
   pos: Float32Array;
-  /** r, g, b (0–1) and size per particle. */
+  /** r, g, b (0–1) and size per particle. A negative size draws a butterfly. */
   look: Float32Array;
   /** Free parameter per particle; what it means depends on the shape. */
   aux: Float32Array;
+  /** Only the figure: how each particle leaves the body. See FLIGHT. */
+  flight?: Float32Array;
 };
+
+/** Floats per particle in `flight`: axis (3), distance to the axis (3), sway (3), delay. */
+export const FLIGHT = 10;
 
 /** The shape of each case study. A new case without one gets the cover's. */
 export const FORM_OF_WORK: Record<string, FormId> = {
+  apice: "apex",
+  mariposa: "figure",
   hanami: "hair",
   telas: "brooch",
   gimnasio: "dumbbell",
   "di-verano": "cake",
-  apice: "apex",
 };
 
 /** How each shape moves and answers to touch. */
@@ -51,6 +59,7 @@ export const FEEL: Record<FormId, Feel> = {
   brooch: { face: 0, swing: 0.5, pitch: 0.12, reach: 0.3, push: 2, drag: 0.4, spring: 40, glow: 2.4, twinkle: 0.8 },
   dumbbell: { face: 0.62, swing: 0.4, pitch: 0.22, reach: 0.6, push: 22, drag: 1, spring: 26, glow: 0.4, twinkle: 0.1 },
   cake: { face: -0.95, swing: 0.5, pitch: 0.36, reach: 0.24, push: 4, drag: 2.5, spring: 5, glow: 0.3, twinkle: 0.08 },
+  figure: { face: 0.07, swing: 0.16, pitch: 0.07, reach: 0.34, push: 1.6, drag: 1.2, spring: 14, glow: 0.7, twinkle: 0.12 },
   apex: { face: 0, swing: 0.6, pitch: 0.05, reach: 0.4, push: 5, drag: 2, spring: 24, glow: 1.4, twinkle: 0.3 },
 };
 
@@ -77,7 +86,11 @@ export const TINT: Record<FormId, Rgb> = {
   dumbbell: hex("#4d8dff"),
   cake: hex("#e58a78"),
   apex: hex("#efc22d"),
+  figure: hex("#f0b4cc"),
 };
+
+/** The butterflies of Mariposa, with its own palette. */
+const WINGS = ["#7cc4f0", "#f0b4cc", "#c9e4a8", "#f4d6a0", "#d9452b"].map(hex);
 
 /** Small seeded generator, so a shape is the same on every visit. */
 function seeded(seed: number) {
@@ -120,7 +133,7 @@ function build(count: number, seed: number, point: (put: Put, rand: Rand, i: num
 /** Cover: rows of sound. The engine moves the height over time. */
 function wave(count: number): Form {
   const ROWS = 34;
-  const guests = [TINT.hair, TINT.brooch, TINT.dumbbell, TINT.cake, TINT.apex];
+  const guests = [TINT.apex, ...WINGS.slice(0, 3), TINT.hair, TINT.brooch, TINT.dumbbell, TINT.cake];
   return build(count, 1, (put, rand, i) => {
     const row = i % ROWS;
     const x = (rand() * 2 - 1) * 3.2;
@@ -170,7 +183,7 @@ function hair(count: number): Form {
 
 type Stone = { x: number; y: number; r: number; long: number; turn: number; tone: number; pearl: boolean };
 
-/** Telas La Jalisciense: a rhinestone brooch, drawn by the edges of its facets. */
+/** The fabric catalog: a rhinestone brooch, drawn by the edges of its facets. */
 function brooch(count: number): Form {
   const gold = hex("#c19b69");
   const ice = hex("#f7fbff");
@@ -437,7 +450,69 @@ function apex(count: number): Form {
   });
 }
 
-const BUILDERS: Record<FormId, (count: number) => Form> = { wave, hair, brooch, dumbbell, cake, apex };
+/**
+ * Mariposa: a body of light crossed by three axes, which comes apart into
+ * butterflies along them. Same figure, axes and equation as the instrument.
+ */
+function figure(count: number): Form {
+  const points = figurePoints();
+  const flight = new Float32Array(count * FLIGHT);
+  const diagonal = 1 / Math.sqrt(3);
+  const axes: Rgb[] = [
+    [1, 0, 0],
+    [-diagonal, diagonal, diagonal],
+    [diagonal, diagonal, -diagonal],
+  ];
+  const dot = (a: Rgb, b: Rgb) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const SCALE = 1.14;
+  // Where the axes cross: the chest.
+  const HEART = 1;
+  const form = build(count, 7, (put, rand, i) => {
+    if (rand() < 0.07) {
+      const e = axes[Math.floor(rand() * 3)];
+      const s = (rand() * 2 - 1) * 2.4;
+      put(e[0] * s, e[1] * s + (HEART - 0.875) * SCALE, e[2] * s, [0.8, 0.77, 0.73], 0.42);
+      flight[i * FLIGHT + 9] = Infinity;
+      return;
+    }
+    const k = Math.floor(rand() * (points.length / 3)) * 3;
+    const near = () => (rand() + rand() - 1) * 0.016;
+    const p: Rgb = [points[k] + near(), points[k + 1] - HEART + near(), points[k + 2] + near()];
+    // Each particle leaves along the axis it is closest to.
+    let e = axes[0];
+    let best = Infinity;
+    for (const axis of axes) {
+      const s = dot(p, axis);
+      const away = dot(p, p) - s * s;
+      if (away < best) {
+        best = away;
+        e = axis;
+      }
+    }
+    const s = dot(p, e);
+    const side = s < 0 ? -1 : 1;
+    const sway: Rgb = [rand() - 0.5, rand() - 0.5, rand() - 0.5];
+    const along = dot(sway, e);
+    const n = sway.map((v, j) => v - along * e[j]);
+    const length = Math.hypot(...n) || 1;
+    flight.set(
+      [
+        ...e.map((v) => v * side * SCALE),
+        ...p.map((v, j) => (v - s * e[j]) * SCALE),
+        ...n.map((v) => (v / length) * SCALE),
+        // The chest comes apart first; head and feet are the last to go.
+        Math.max(0, 7 * Math.hypot(...p) + (rand() + rand() - 1) * 1.2),
+      ],
+      i * FLIGHT,
+    );
+    const wing = WINGS[Math.min(WINGS.length - 1, Math.floor(rand() * 4.4))];
+    put(p[0] * SCALE, (p[1] + HEART - 0.875) * SCALE, p[2] * SCALE, wing, 0.62, rand());
+  });
+  form.flight = flight;
+  return form;
+}
+
+const BUILDERS: Record<FormId, (count: number) => Form> = { wave, apex, figure, hair, brooch, dumbbell, cake };
 
 export function createForm(id: FormId, count: number): Form {
   return BUILDERS[id](count);

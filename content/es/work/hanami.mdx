@@ -1,184 +1,92 @@
 ---
 title: "Hanami Hair Studio"
-summary: "Un solo sistema digital para un salón: un sitio que resuelve las dudas estáticas y manda cada llamada a la acción a un DM de Instagram, donde un asistente multi-agente agenda, reagenda y cancela contra la agenda real del salón."
+summary: "Las clientas preguntan por mensaje y HanamiBot contesta con los precios y la agenda reales del salón. Empezó en Instagram y ahora también vive en la app del estudio."
 pitch: "Un salón que agenda solo mientras la dueña corta cabello."
 touch: "Péinalo."
 fact: "223 citas agendadas por el bot"
-tags: ["n8n", "Multi-agente", "Gemini · RAG", "Instagram"]
+kind: "client"
+tags: ["n8n", "Gemini", "Instagram", "App propia"]
 cover: ""
-order: 1
+order: 3
 status: "production"
 client: "Hanami Hair Studio"
-year: "2025–2026"
-role: "Diseño UI/UX, frontend, SEO local, arquitectura e implementación del bot"
-flow: ["DM de Instagram", "Router de intención", "Agentes especializados", "Agenda · RAG"]
+year: "2025 y 2026"
+role: "Diseño, sitio, bot y app"
+flow: ["La clienta pregunta", "HanamiBot contesta", "El código busca horas libres", "Cita agendada"]
 ---
 
 <TLDR>
 
-- **Qué es:** un sitio web (hanamihairstudio.com) y un asistente de reservas en Instagram (HanamiBot), diseñados como un solo sistema.
-- **Para quién:** Hanami Hair Studio, un salón en el Centro Histórico de Zacatecas y cliente real de Ápice.
-- **Resultado:** 223 citas agendadas por el bot en menos de ocho meses, 91% confirmadas — y, según estimación del salón, un ticket promedio 40–60% más alto porque el asistente siempre ofrece la mejora que la dueña no tenía tiempo de ofrecer.
+- **Qué es:** el sitio del salón, un asistente que contesta y agenda, y la app donde las clientas apartan su cita.
+- **Para quién:** Hanami Hair Studio, en el Centro Histórico de Zacatecas.
+- **Resultado:** el bot agendó 223 citas en menos de ocho meses. El 91% se confirmó.
 
 </TLDR>
 
-## Contexto
-
-Hanami es un salón de belleza en el Centro Histórico de Zacatecas con una filosofía clara: estilismo natural e inclusivo. Sus clientes lo descubren en Instagram y llegan desde el celular — primero a ver, después a preguntar por DM.
-
-Su dueña, Eli, es la estilista y la única persona que opera el negocio. No puede partirse en dos.
-
 ## El problema
 
-Mientras tenía las manos ocupadas con una clienta, los mensajes se acumulaban en Instagram — veinte a la vez era lo normal. Al terminar la jornada empezaba otra: una o dos horas contestando dudas, buscando espacios en la agenda y coordinando fechas. Los domingos, su único día de descanso, se convertían en tres o cuatro horas de ponerse al corriente.
+La dueña es la estilista y atiende sola. Mientras cortaba, los mensajes se juntaban en Instagram, a veces veinte a la vez. Los contestaba en la noche y los domingos, y casi todos preguntaban lo mismo: precios, duración, anticipo y si había lugar.
 
-El costo era real: clientas perdidas por tardar en responder, el mismo desgaste cada fin de semana y una agenda que solo se movía cuando ella la movía. Y con cuarenta mensajes sin contestar no hay tiempo de sugerir nada extra — cierras la venta lo más rápido que puedes y sigues.
-
-La mayoría de esas conversaciones empezaba con las mismas preguntas — precios, cuánto dura una sesión, qué se necesita antes de una coloración, el anticipo — antes de llegar a la que importa: *¿hay lugar?*
-
-Un chatbot genérico no bastaba. Las respuestas tenían que coincidir con los precios y políticas reales del salón, y la disponibilidad con la agenda real de la dueña. En reservas, una respuesta equivocada es peor que ninguna: alguien que llega a un horario que no existe es un cliente que se pierde.
-
-## Arquitectura
-
-Antes de elegir cualquier herramienta, mapeé cómo trabajaba la dueña: cómo hablaba con sus clientas, cómo manejaba su agenda, qué preguntas le hacían siempre, cómo cerraba una cita y qué hacía que el trato se sintiera Hanami. El asistente se construyó para llevar esa voz, no una genérica.
-
-El sistema tiene dos superficies con una división clara. **El sitio resuelve las dudas estáticas** (precios, políticas, qué esperar). **El bot resuelve lo dinámico** (disponibilidad y agendar). Se encuentran en un punto: cada botón de "agendar" del sitio abre un DM de Instagram con el bot.
-
-### HanamiBot
+## Cómo funciona
 
 ```mermaid
 flowchart TB
-  accTitle: Arquitectura de HanamiBot
-  accDescr: Los DMs de Instagram llegan a n8n a través de ManyChat. Las notas de voz y las imágenes se convierten en texto, y un buffer corto junta los mensajes enviados seguidos. Un clasificador etiqueta la intención y un router pasa la conversación a un agente especializado. El agente de reservas lee la disponibilidad de un cálculo determinista de horarios libres sobre el Google Calendar de la dueña y responde dudas desde una base de conocimiento en Postgres con pgvector. La respuesta se reescribe con la voz del salón y vuelve por ManyChat.
+  accTitle: Cómo agenda HanamiBot
+  accDescr: El mensaje de Instagram llega a n8n. Un clasificador decide de qué se trata y lo pasa al agente de citas o al de color. El agente de citas solo ofrece las horas libres que calcula el código sobre la agenda del salón.
 
-  IG["DM de Instagram<br/>vía ManyChat"] --> PRE["n8n · notas de voz e imágenes a texto<br/>buffer de 20 s junta mensajes seguidos"]
-  PRE --> CL{{"Clasificador de intención · Gemini"}}
-  CL --> BK["Agente de reservas<br/>agendar · reagendar · cancelar · dudas"]
-  CL --> CO["Agente de color<br/>checklist del cabello · pasa a la dueña"]
-  BK --> SL["Cálculo de horarios libres<br/>código sobre Google Calendar"]
-  BK --> KB[("Base de conocimiento<br/>Postgres · pgvector")]
-  BK --> OUT["Respuesta con la voz del salón<br/>de vuelta por ManyChat"]
+  IG["Mensaje de Instagram"] --> CL{{"Clasificador"}}
+  CL --> BK["Agente de citas"]
+  CL --> CO["Agente de color"]
+  SL["Horas libres<br/>calculadas con código"] --> BK
+  BK --> OUT["Respuesta con la voz del salón"]
   CO --> OUT
 
   classDef truth stroke-width:1.5px
   class SL truth
 ```
 
-- **Canal.** Los DMs de Instagram llegan a n8n a través de ManyChat, y las respuestas vuelven por el mismo camino.
-- **Preprocesamiento.** Las notas de voz se transcriben y las imágenes se describen con Gemini, y un buffer de 20 segundos junta los mensajes que llegan en ráfaga, para que el agente responda la idea completa y no cada fragmento.
-- **Clasificador y router.** Un clasificador con Gemini etiqueta la intención de cada conversación y un router se la pasa a un solo agente especializado.
-- **Agente de reservas.** Agenda, reagenda y cancela en el Google Calendar de la dueña, y responde dudas de servicios, precios y políticas desde una base de conocimiento en Postgres con pgvector.
-- **Agente de color.** Los servicios de color son de ticket alto y requieren valoración, así que este agente junta un checklist de cinco puntos sobre el cabello de la clienta y lo guarda en el CRM con un resumen y un enlace directo a la conversación — la dueña nunca tiene que buscar mensajes. Nunca da un precio final.
-- **Cálculo de horarios libres.** La única fuente de disponibilidad. En [la parte difícil](#la-parte-difícil) explico por qué es código y no un prompt.
-- **Voz.** Un último paso reescribe cada respuesta con el tono del salón antes de enviarla.
+Las notas de voz y las fotos se convierten en texto, y los mensajes seguidos se juntan antes de contestar. Si algo falla, llega una alerta a Telegram.
 
-### El sitio
+En noviembre de 2026 las citas pasaron a una app propia. HanamiBot también está ahí y cotiza el color por mensaje.
 
-hanamihairstudio.com es una página única en React y TypeScript, construida con Vite y Tailwind y **prerenderizada a HTML estático** en el build, así que el contenido ya está en la página antes de que corra cualquier JavaScript.
+## Decisiones
 
-- **Información de reserva al frente.** Precios, duración de las sesiones, horarios, formas de pago y la política de depósito para servicios de color están en la página antes de contactar. Objetivo: que la clienta llegue al DM ya pre-calificada, sin preguntas repetidas.
-- **Cada llamada a la acción abre el bot.** Los botones de "agendar" son enlaces directos a un DM de Instagram, así que el sitio le pasa la conversación al bot y no a un formulario de contacto.
-- **Galería antes/después.** Un carrusel con scroll-snap en móvil y una cuadrícula en escritorio, con la animación desactivada para quien prefiere movimiento reducido.
-- **SEO local.** Datos estructurados Schema.org `HairSalon` con dirección, horarios, rango de precios y un catálogo de servicios.
+<Decision title="Las horas las calcula el código, nunca el modelo" tradeoff="Si la agenda no responde, el bot no ofrece horas.">
 
-### QA y monitoreo
-
-Los agentes fallan en silencio — una respuesta equivocada dicha con seguridad no lanza ningún error — así que el bot tiene workflows alrededor cuyo único trabajo es vigilarlo.
-
-- **Manejador de errores** (en marcha). Cada ejecución fallida de los workflows de Hanami se guarda en un log de errores y dispara una alerta en Telegram.
-- **Telemetría por turno.** Cada turno registra la intención, la latencia, las tools usadas y si cayó en el fallback — incluida una bandera de *mencionó un horario sin consultar la agenda*. En la versión más nueva se escribe antes de enviar el DM, para que un envío fallido no borre el registro.
-- **Evaluador nocturno y resumen diario** (construidos para el cambio a v3, hoy en staging). A las 2 a. m. un LLM juez califica las conversaciones del día en tono, resolución, precios alucinados, handoff y cierre; a las 9 a. m. llega a Telegram un resumen con salud técnica, desglose por agente y números del negocio.
-
-## Decisiones clave y trade-offs
-
-<Decision title="Un sistema, dos superficies" tradeoff="La información del salón vive en dos lugares (el sitio y la base de conocimiento) y hay que mantenerla sincronizada.">
-
-Las dudas estáticas se resuelven en el sitio, donde son gratis e instantáneas. El bot solo gasta turnos de conversación en lo que una página no puede resolver: disponibilidad y agendar.
+El modelo conversa bien y calcula mal las fechas. Recibe una lista cerrada de horas libres y solo redacta la respuesta.
 
 </Decision>
 
-<Decision title="La disponibilidad la calcula el código, nunca el modelo" tradeoff="Cada cambio en los horarios del salón es un cambio de código, y el bot no puede ofrecer horarios si la agenda no responde.">
+<Decision title="Un agente para citas y otro para color" tradeoff="Más piezas que mantener.">
 
-El modelo es bueno conversando y malo haciendo aritmética de fechas que no ve. Los horarios libres se calculan de forma determinista y se le entregan al modelo como una lista cerrada; el modelo solo redacta la respuesta.
-
-</Decision>
-
-<Decision title="Router más agentes especializados en lugar de un solo agente grande" tradeoff="Más workflows que mantener, y el clasificador se vuelve una pieza crítica.">
-
-Las reservas y las valoraciones de color necesitan reglas distintas — una cierra una venta, la otra no debe dar precio. Agentes separados con prompts cortos son más fáciles de probar y de cambiar sin romperse entre sí.
-
-</Decision>
-
-<Decision title="Prerenderizar el sitio a HTML estático" tradeoff="Un paso de build que renderiza cada página, y la página aun así descarga React para volverse interactiva.">
-
-Las clientas llegan desde Instagram en el celular, y los buscadores necesitan leer precios y horarios. Prerenderizar pone todo el contenido en el HTML sin renunciar a los componentes de React del sitio.
-
-</Decision>
-
-<Decision title="El monitoreo es parte del sistema, no un extra" tradeoff="Más workflows que construir y mantener corriendo alrededor de un solo bot.">
-
-Las alertas de error y la telemetría por turno son workflows separados con sus propias tablas. Es la diferencia entre un demo y un sistema del que un negocio puede depender.
+Una cita se cierra ahí mismo. El color necesita que la dueña lo vea, así que ese agente junta los datos del cabello y nunca da un precio final.
 
 </Decision>
 
 ## La parte difícil
 
-**El agente ofrecía horarios de cita que no existían.**
+El bot ofrecía horas que no existían. Le dábamos al modelo los eventos de la agenda y él calculaba los huecos, a veces en el mes equivocado.
 
-**Cómo se detectó.** Lo reportó la dueña del salón: el bot se equivocaba de mes y ofrecía horarios que en realidad no estaban libres, y después tenía que retractarse.
-
-**Causa raíz.** La versión anterior le pasaba al modelo los eventos crudos de la agenda y le pedía calcular él mismo los horarios libres — restar los eventos ocupados del horario del salón, manejar la zona horaria e incluso respetar un mes que estaba escrito a mano en el prompt. Eso es aritmética, y un modelo de lenguaje hace aritmética adivinando lo que parece correcto.
-
-**La corrección.** El modelo ya no calcula nada que tenga que ver con el tiempo:
-
-1. Un paso de código calcula los horarios libres de 60 minutos en la zona horaria `America/Mexico_City`: horario del salón menos eventos ocupados, con 24 horas mínimas de anticipación, en los próximos 14 días.
-2. La lista entra al prompt con timestamps ISO exactos y la fecha de hoy, bajo una regla: *solo puedes ofrecer horarios que aparezcan en esta lista.*
-3. Para agendar, el agente copia el valor ISO del horario elegido en la tool de reserva — nunca escribe una fecha por su cuenta.
-
-Después, el cálculo se volvió un sub-workflow reutilizable — la única fuente de verdad de disponibilidad — y la telemetría marca cualquier turno que mencione un horario sin haber consultado la agenda.
-
-La lección aplica a cualquier agente de reservas: la agenda es la fuente de verdad, y el LLM es solo la interfaz hacia ella.
+Ahora un paso de código resta las citas del horario del salón. El modelo solo puede ofrecer horas de esa lista, y para agendar copia el valor exacto.
 
 ## Resultados
 
-Desde la primera semana la dueña dejó de preocuparse por la bandeja de mensajes, y la agenda de marzo se llenó en tres días. Pero el cambio más grande no fue el tiempo ahorrado: el asistente siempre tiene tiempo de hacer la pregunta correcta. Cada consulta de corte ahora recibe la oferta de una hidratación profunda — que incluye el corte y deja alrededor del doble — algo que nunca pasaba cuando había cuarenta mensajes esperando.
-
-### Medido en el CRM del salón
-
 <Metrics>
-  <Metric label="Citas agendadas por el bot" value="223" note="3 de enero – 21 de agosto de 2026. 202 confirmadas (91%), 17 canceladas." />
-  <Metric label="Valoraciones de color pre-calificadas" value="113" note="Febrero – agosto de 2026. Cada una con resumen y enlace a la conversación." />
+  <Metric label="Citas agendadas por el bot" value="223" note="Del 3 de enero al 21 de agosto de 2026. 202 confirmadas y 17 canceladas." />
+  <Metric label="Valoraciones de color" value="113" note="De febrero a agosto de 2026, cada una con su resumen para la dueña." />
+  <Metric label="Ticket promedio" value="+40 a 60%" note="Estimación del salón, por ofrecer hidratación en cada cita de corte." />
 </Metrics>
 
-### Impacto en el negocio · estimaciones del salón
-
-<Metrics>
-  <Metric label="Ticket promedio" value="+40–60%" note="Por ofrecer la hidratación en cada cita de corte." />
-  <Metric label="Ingresos mensuales" value="+32%" note="Estimado por el salón tras los primeros dos meses." />
-  <Metric label="Citas de hidratación por semana" value="+40%" note="Mismo periodo." />
-  <Metric label="Tiempo manual atendiendo mensajes" value="−85%" note="Los domingos vuelven a ser suyos." />
-</Metrics>
-
-### Sitio web
-
-<Metrics>
-  <Metric label="Lighthouse SEO · Best Practices (móvil)" value="100 · 100" note="Lighthouse 13, 3 corridas, septiembre de 2026." />
-</Metrics>
-
-## Stack
+## Hecho con
 
 <Stack>
 
 - n8n
-- Gemini (agentes, clasificador, embeddings)
-- ManyChat · Instagram
-- Google Calendar
-- PostgreSQL + pgvector
-- Airtable
-- Telegram (alertas)
-- React · TypeScript · Vite
-- Tailwind CSS
-- Schema.org
+- Gemini
+- PostgreSQL y pgvector
+- ManyChat
+- Next.js
+- TypeScript
 
 </Stack>
 

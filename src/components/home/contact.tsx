@@ -7,60 +7,68 @@ import { withTodos } from "../todo";
 
 export async function Contact() {
   const [t, tCta] = await Promise.all([getTranslations("contact"), getTranslations("cta")]);
-  const cta = primaryCta(tCta("whatsappMessage"));
-  const booking = cta.kind === "whatsapp" ? bookingLink() : null;
+  const cta = primaryCta();
+  const booking = bookingLink();
 
   return (
     <Section id="contact" eyebrow={t("eyebrow")}>
-      <div className="grid grid-cols-1 gap-10 rounded-2xl border border-border bg-bg-elev p-6 md:grid-cols-[1.4fr_1fr] md:p-10">
-        <div className="space-y-5">
-          <h3 className="text-3xl font-semibold tracking-tight text-fg text-balance md:text-4xl">
+      <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.4fr_1fr] md:items-end">
+        <div>
+          <h3 className="font-display text-5xl leading-none text-fg text-balance md:text-7xl">
             {t("title")}
           </h3>
-          <p className="max-w-xl text-lg text-fg-muted">{t("description")}</p>
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             {cta.kind === "contact" ? (
               <p className="text-sm">{withTodos(site.links.email)}</p>
             ) : (
-              <ButtonLink href={cta.href} external={cta.external}>
+              <ButtonLink href={cta.href} external={cta.external} size="lg">
                 {tCta(cta.kind)}
                 <ArrowIcon direction={cta.external ? "up-right" : "right"} />
               </ButtonLink>
             )}
             {booking ? (
-              <ButtonLink href={booking} external variant="secondary">
+              <ButtonLink href={booking} external variant="secondary" size="lg">
                 {tCta("booking")}
                 <ArrowIcon direction="up-right" />
               </ButtonLink>
             ) : null}
           </div>
+          <p className="mt-6 text-fg-muted">
+            {t.rich("business", {
+              link: (chunks) => (
+                <a
+                  href={site.company.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-fg underline decoration-border-strong underline-offset-4 hover:decoration-accent"
+                >
+                  {chunks}
+                </a>
+              ),
+            })}
+          </p>
         </div>
 
-        <div className="flex flex-col justify-between gap-6">
-          <dl className="divide-y divide-border border-y border-border">
-            {contactLinks().map((link) => (
-              <div key={link.key} className="flex items-center justify-between gap-4 py-3">
-                <dt className="font-mono text-xs uppercase tracking-wider text-fg-subtle">
-                  {t(link.key)}
-                </dt>
-                <dd className="min-w-0 truncate text-right text-sm">
-                  {link.href ? (
-                    <a
-                      href={link.href}
-                      className="text-fg underline decoration-border-strong underline-offset-4 hover:decoration-accent"
-                      {...(link.key === "email" ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-                    >
-                      {link.display}
-                    </a>
-                  ) : (
-                    withTodos(link.value)
-                  )}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <p className="font-mono text-xs text-fg-subtle">{t("timezone")}</p>
-        </div>
+        <dl className="divide-y divide-border border-y border-border">
+          {contactLinks().map((link) => (
+            <div key={link.key} className="flex items-center justify-between gap-4 py-3">
+              <dt className="text-sm text-fg-subtle">{t(link.key)}</dt>
+              <dd className="min-w-0 truncate text-right text-sm">
+                {link.href ? (
+                  <a
+                    href={link.href}
+                    className="text-fg underline decoration-border-strong underline-offset-4 hover:decoration-accent"
+                    {...(link.key === "email" ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                  >
+                    {link.display}
+                  </a>
+                ) : (
+                  withTodos(link.value)
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </Section>
   );

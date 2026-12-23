@@ -15,15 +15,20 @@ type Props = {
   fact?: string;
   system: string[];
   labels: { open: string; close: string; system: string };
+  /** Carlo's own projects: a bigger name. */
+  lead?: boolean;
+  /** Heading of the group this project opens. */
+  group?: ReactNode;
   offline?: { cut: string; restore: string; online: string; offline: string; waiting: string; note: string };
-  want: ReactNode;
+  /** Where the project lives, when anyone can visit it. */
+  visit?: ReactNode;
   read: ReactNode;
 };
 
 const button =
   "inline-flex min-h-12 items-center justify-center rounded-md border border-fg/70 bg-bg/60 px-4 whitespace-nowrap sm:px-5 text-base font-medium text-fg transition-colors hover:bg-fg hover:text-bg";
 
-export function Project({ id, form, title, pitch, summary, touch, fact, system, labels, offline, want, read }: Props) {
+export function Project({ id, form, title, pitch, summary, touch, fact, system, labels, lead, group, offline, visit, read }: Props) {
   const stage = useStage();
   const open = stage.open === id;
   const cut = open && stage.offline;
@@ -62,12 +67,18 @@ export function Project({ id, form, title, pitch, summary, touch, fact, system, 
         </ol>
 
         <div className="relative lg:order-1">
+          {!open ? group : null}
           {!open && touch ? (
             <p aria-hidden="true" className="mb-5 hidden font-pixel text-sm text-fg-muted group-data-[particles=on]/stage:block">
               {touch}
             </p>
           ) : null}
-          <h3 id={`${id}-title`} className="font-display text-[2.75rem] leading-[0.98] text-fg text-balance md:text-7xl">
+          <h3
+            id={`${id}-title`}
+            className={`font-display text-fg text-balance ${
+              lead ? "pt-2 text-[clamp(3.75rem,20vw,6rem)] leading-[0.9] tracking-[-0.02em] whitespace-nowrap" : "text-[2.5rem] leading-none md:text-6xl"
+            }`}
+          >
             {title}
           </h3>
           <p className={`mt-4 max-w-xl text-pretty ${open ? "text-base leading-relaxed text-fg-muted" : "text-xl leading-snug text-fg"}`}>
@@ -87,7 +98,7 @@ export function Project({ id, form, title, pitch, summary, touch, fact, system, 
           ) : null}
 
           <div className="mt-6 flex flex-wrap items-center gap-2 sm:gap-3">
-            {open ? want : null}
+            {visit}
             <button
               type="button"
               className={button}

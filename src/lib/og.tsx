@@ -30,7 +30,7 @@ const colors = {
 function truncate(text: string, max: number) {
   if (text.length <= max) return text;
   const cut = text.slice(0, max - 1);
-  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:—-]+$/, "")}…`;
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:-]+$/, "")}…`;
 }
 
 export async function renderOgImage({
@@ -40,7 +40,7 @@ export async function renderOgImage({
   footer,
   status,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description?: string;
   footer: string;
@@ -77,8 +77,12 @@ export async function renderOgImage({
             letterSpacing: 2,
           }}
         >
-          <div style={{ width: 12, height: 12, borderRadius: 999, backgroundColor: colors.accent }} />
-          {eyebrow}
+          {eyebrow ? (
+            <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+              <div style={{ width: 12, height: 12, borderRadius: 999, backgroundColor: colors.accent }} />
+              <span>{eyebrow}</span>
+            </div>
+          ) : null}
           {status ? (
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginLeft: 16 }}>
               <div
@@ -97,16 +101,16 @@ export async function renderOgImage({
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <div
             style={{
-              fontSize: title.length > 60 ? 60 : 84,
+              fontSize: eyebrow ? 84 : 200,
               fontWeight: 600,
               lineHeight: 1.05,
-              letterSpacing: -2.5,
+              letterSpacing: eyebrow ? -2.5 : -8,
             }}
           >
             {title}
           </div>
           {description ? (
-            <div style={{ fontSize: 30, lineHeight: 1.4, color: colors.muted, maxWidth: 1000 }}>
+            <div style={{ fontSize: eyebrow ? 34 : 44, lineHeight: 1.35, color: colors.muted, maxWidth: 1000 }}>
               {truncate(description, 150)}
             </div>
           ) : null}

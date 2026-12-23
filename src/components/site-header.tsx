@@ -1,6 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/components/link";
-import { primaryCta } from "@/lib/links";
 import { site } from "@/config/site";
 import { getPathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -9,13 +8,11 @@ import { Container } from "./container";
 import { LocaleSwitcher } from "./locale-switcher";
 import { ThemeToggle } from "./theme-toggle";
 
-const NAV = ["work", "services", "pricing", "process", "contact"] as const;
+const NAV = ["apice", "mariposa", "clients", "about"] as const;
 
 export async function SiteHeader() {
   const t = await getTranslations("nav");
   const tMeta = await getTranslations("meta");
-  const tCta = await getTranslations("cta");
-  const cta = primaryCta(tCta("whatsappMessage"));
   const locale = await getLocale();
   const locales = routing.locales.map((code) => ({
     code,
@@ -32,8 +29,8 @@ export async function SiteHeader() {
           className="flex items-baseline gap-2 text-[15px] font-semibold tracking-tight text-fg"
         >
           {site.name}
-          <span aria-hidden="true" className="hidden font-mono text-xs font-normal text-fg-subtle lg:inline">
-            / {tMeta("jobTitle")}
+          <span aria-hidden="true" className="hidden text-sm font-normal text-fg-subtle lg:inline">
+            {tMeta("jobTitle")}
           </span>
         </Link>
 
@@ -52,8 +49,8 @@ export async function SiteHeader() {
         <div className="flex items-center gap-2">
           <LocaleSwitcher current={locale} locales={locales} label={t("language")} />
           <ThemeToggle label={t("themeToggle")} />
-          <ButtonLink href={cta.href} external={cta.external} size="sm">
-            {cta.kind === "whatsapp" ? tCta("whatsappShort") : tCta(cta.kind)}
+          <ButtonLink href="/#contact" size="sm">
+            {t("contact")}
           </ButtonLink>
         </div>
       </Container>

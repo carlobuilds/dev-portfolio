@@ -1,4 +1,4 @@
-import { BONE, createForm, FEEL, TINT, type Form, type FormId } from "./forms";
+import { BONE, createForm, FEEL, FLIGHT, TINT, type Form, type FormId } from "./forms";
 
 /**
  * One swarm of particles that is always the same particles: it takes the shape
@@ -23,6 +23,7 @@ in vec3 aPos; in vec4 aLook; in vec2 aSeed;
 uniform mat3 uTurn; uniform vec4 uPlace; uniform vec3 uView; uniform vec3 uFinger;
 uniform float uTime, uTwinkle, uFlat;
 out vec4 vColor;
+out vec4 vWing;
 void main() {
   vec3 p = uTurn * aPos;
   vec3 w = vec3(p.xy * uPlace.z + uPlace.xy, p.z * uPlace.z);
@@ -32,15 +33,31 @@ void main() {
   float near = exp(-dot(w.xy - uFinger.xy, w.xy - uFinger.xy) * 9.0) * uFinger.z;
   float shade = mix(clamp(0.72 + p.z * 0.5, 0.22, 1.25), 1.0, uFlat);
   vColor = vec4(aLook.rgb * shade * (1.0 + near * 1.4) + spark * 0.5, clamp(uPlace.w * (mix(0.62, 0.34, uFlat) + near * 0.4 + spark), 0.0, 1.0));
-  gl_PointSize = max(1.0, aLook.a * uView.z * depth * (1.0 + spark * 1.6 + near * 0.5));
+  float flap = max(0.2, abs(cos(uTime * (4.0 + aSeed.x * 4.0) + aSeed.y * 6.283)));
+  float lean = aSeed.y * 6.283 + sin(uTime * 0.7 + aSeed.x * 6.283) * 0.5;
+  if (aLook.a < 0.0) vColor.rgb = aLook.rgb * clamp(0.8 + p.z * 0.35, 0.5, 1.0);
+  vWing = vec4(cos(lean), sin(lean), flap, step(aLook.a, 0.0));
+  gl_PointSize = max(1.0, abs(aLook.a) * uView.z * depth * (1.0 + spark * 1.6 + near * 0.5));
 }`;
 
 const FRAGMENT = `#version 300 es
 precision mediump float;
-in vec4 vColor; out vec4 color;
+in vec4 vColor; in vec4 vWing; out vec4 color;
+uniform float uFade;
 void main() {
-  float d = length(gl_PointCoord - 0.5);
-  color = vec4(vColor.rgb, vColor.a * smoothstep(0.5, 0.12, d));
+  vec2 q = gl_PointCoord - 0.5;
+  float ink = smoothstep(0.5, 0.12, length(q));
+  if (vWing.w > 0.5) {
+    // Two pairs of wings that open and close.
+    q = 2.0 * vec2(q.x * vWing.x - q.y * vWing.y, q.x * vWing.y + q.y * vWing.x);
+    q.x = abs(q.x) / vWing.z;
+    float front = length((q - vec2(0.48, 0.28)) / vec2(0.46, 0.4));
+    float back = length((q - vec2(0.32, -0.36)) / vec2(0.3, 0.32));
+    ink = 1.0 - smoothstep(0.7, 1.0, min(front, back));
+  }
+  // Points add up as light; butterflies cover what is behind, or they would burn to white.
+  ink *= mix(vColor.a, uFade, vWing.w);
+  color = vec4(min(vColor.rgb, 1.0) * ink, ink * vWing.w);
 }`;
 
 const BACKGROUND = [14 / 255, 12 / 255, 11 / 255] as const;
@@ -89,6 +106,8 @@ export class ParticleEngine {
 
   private graph: Dot[] | null = null;
   private offline = false;
+  /** How far the figure has come apart, in seconds of its flight. */
+  private loose = 0;
   /** Packets waiting for the connection. */
   waiting = 0;
 
@@ -135,7 +154,7 @@ export class ParticleEngine {
       throw new Error(gl.getProgramInfoLog(program) ?? "Could not link the shaders");
     }
     gl.useProgram(program);
-    for (const name of ["uTurn", "uPlace", "uView", "uFinger", "uTime", "uTwinkle", "uFlat"]) {
+    for (const name of ["uTurn", "uPlace", "uView", "uFinger", "uTime", "uTwinkle", "uFlat", "uFade"]) {
       this.uniforms[name] = gl.getUniformLocation(program, name);
     }
     const attribute = (name: string, size: number, data: Float32Array, usage: number) => {
@@ -152,7 +171,7 @@ export class ParticleEngine {
     attribute("aSeed", 2, this.seed, gl.STATIC_DRAW);
     gl.clearColor(BACKGROUND[0], BACKGROUND[1], BACKGROUND[2], 1);
     gl.enable(gl.BLEND);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   }
 
   private load(id: FormId): Form {
@@ -280,6 +299,14 @@ export class ParticleEngine {
       this.yaw += (feel.face + Math.sin(this.time * 0.5) * feel.swing - this.yaw) * (this.still ? 1 : ease * 0.7);
       this.pitch += (feel.pitch - this.pitch) * ease;
     }
+    if (this.id === "figure") {
+      // It arrives whole and comes apart by itself; the finger takes it further.
+      const whole = this.since < 2.4 && !this.still && !this.graph;
+      const loose = whole ? 0 : 2.7 + Math.sin(this.time * 0.55) * 0.8 + (this.still ? 0 : this.finger.on * 4);
+      this.loose += (loose - this.loose) * (this.still ? 1 : 1 - Math.exp(-dt * 1.1));
+    } else {
+      this.loose = 0;
+    }
     this.rotate();
     if (this.graph && !this.still) this.travel(dt, this.graph.length);
     this.simulate(dt, feel);
@@ -345,6 +372,7 @@ export class ParticleEngine {
     const touching = f.on > 0.03 && !this.still;
     const isWave = this.id === "wave" && !nodes;
     const isHair = this.id === "hair" && !nodes;
+    const flight = nodes ? undefined : form.flight;
     const ringsUntil = DUST + RINGS;
 
     for (let i = 0; i < this.drawn; i++) {
@@ -399,6 +427,18 @@ export class ParticleEngine {
         const t = form.aux[i];
         tx += Math.sin(time * 0.9 - t * 2.6) * 0.07 * t;
         tz += Math.cos(time * 0.7 - t * 2.2) * 0.05 * t;
+      } else if (flight) {
+        // r(t) = p + v t e + (exp(-0.6 t) - 1) q + A (1 - exp(-1.5 t)) sin(w t + phase) n
+        const f0 = i * FLIGHT;
+        const t = this.loose - flight[f0 + 9];
+        if (t > 0) {
+          const ahead = 0.26 * (0.55 + s1 * 0.9) * t;
+          const gather = Math.exp(-0.6 * t) - 1;
+          const sway = 0.07 * (1 - Math.exp(-1.5 * t)) * Math.sin(5 * t + time * (0.8 + s2) + s2 * 6.283);
+          tx += flight[f0] * ahead + flight[f0 + 3] * gather + flight[f0 + 6] * sway;
+          ty += flight[f0 + 1] * ahead + flight[f0 + 4] * gather + flight[f0 + 7] * sway;
+          tz += flight[f0 + 2] * ahead + flight[f0 + 5] * gather + flight[f0 + 8] * sway;
+        }
       }
 
       if (this.still || (nodes && this.restart[i])) {
@@ -447,8 +487,10 @@ export class ParticleEngine {
 
   /** Blends each particle's color towards the current shape's. */
   private paint() {
-    if (this.settled) return;
     const { look, form } = this;
+    const flight = form.flight;
+    // The figure never settles: its particles keep turning into butterflies.
+    if (this.settled && !flight) return;
     const tint = TINT[this.id];
     const ringsUntil = DUST + RINGS;
     const k = this.still || this.since > 2.6 ? 1 : 0.07;
@@ -465,6 +507,22 @@ export class ParticleEngine {
         g = cg;
         b = cb;
         size = role < DUST ? 0.6 : role < ringsUntil ? 0.65 : inPacket(i) ? 0.7 : 0.55;
+        if (flight && role >= ringsUntil && inPacket(i) && form.aux[i] > 0) {
+          // In Mariposa's system, what travels is butterflies.
+          r = form.look[j];
+          g = form.look[j + 1];
+          b = form.look[j + 2];
+          size = -1.6;
+        }
+      } else if (flight && form.aux[i] > 0) {
+        if (this.loose > flight[i * FLIGHT + 9]) {
+          // Half of them open their wings; the rest are the light they leave.
+          size = form.aux[i] > 0.5 ? -(1.6 + form.aux[i] * 1.8) : 0.4;
+        } else {
+          r = r * 0.25 + BONE[0] * 0.75;
+          g = g * 0.25 + BONE[1] * 0.75;
+          b = b * 0.25 + BONE[2] * 0.75;
+        }
       }
       look[j] += (r - look[j]) * k;
       look[j + 1] += (g - look[j + 1]) * k;
@@ -489,6 +547,7 @@ export class ParticleEngine {
     gl.uniform1f(u.uTime, this.time);
     gl.uniform1f(u.uTwinkle, this.still || this.graph ? 0 : feel.twinkle);
     gl.uniform1f(u.uFlat, this.graph ? 1 : 0);
+    gl.uniform1f(u.uFade, this.fade);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.POINTS, 0, this.drawn);
   }
