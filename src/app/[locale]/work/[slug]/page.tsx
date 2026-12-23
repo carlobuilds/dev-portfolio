@@ -88,7 +88,7 @@ export default async function WorkPage({ params }: Props) {
           <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2">
             <StatusBadge status={meta.status} />
           </div>
-          <h1 className="mt-4 max-w-4xl text-4xl font-semibold tracking-tight text-fg text-balance md:text-6xl">
+          <h1 className="mt-4 max-w-4xl font-display text-5xl leading-none text-fg text-balance md:text-7xl">
             {meta.title}
           </h1>
           <p className="mt-5 max-w-3xl text-lg text-fg-muted md:text-xl">{meta.summary}</p>
@@ -160,7 +160,7 @@ export default async function WorkPage({ params }: Props) {
               <span className="font-mono text-xs uppercase tracking-wider text-fg-subtle">
                 {t("nextCase")}
               </span>
-              <span className="inline-flex items-center gap-3 text-2xl font-semibold tracking-tight text-fg transition-colors group-hover:text-accent md:text-3xl">
+              <span className="inline-flex items-center gap-3 font-display text-3xl text-fg group-hover:underline underline-offset-4 decoration-1 md:text-4xl">
                 {next.title}
                 <ArrowIcon />
               </span>

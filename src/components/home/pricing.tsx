@@ -21,7 +21,7 @@ export async function Pricing() {
   const whatsapp = primaryCta(t("whatsappMessage"));
 
   return (
-    <Section id="pricing" index="03" eyebrow={t("eyebrow")} title={t("title")}>
+    <Section id="pricing" eyebrow={t("eyebrow")} title={t("title")}>
       <ul className="grid gap-4 md:grid-cols-2">
         {items.map((item) => (
           <li

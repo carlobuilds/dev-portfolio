@@ -11,7 +11,7 @@ export async function Contact() {
   const booking = cta.kind === "whatsapp" ? bookingLink() : null;
 
   return (
-    <Section id="contact" index="06" eyebrow={t("eyebrow")}>
+    <Section id="contact" eyebrow={t("eyebrow")}>
       <div className="grid grid-cols-1 gap-10 rounded-2xl border border-border bg-bg-elev p-6 md:grid-cols-[1.4fr_1fr] md:p-10">
         <div className="space-y-5">
           <h3 className="text-3xl font-semibold tracking-tight text-fg text-balance md:text-4xl">

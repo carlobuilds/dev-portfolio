@@ -2,15 +2,16 @@ import type { ReactNode } from "react";
 import { Link } from "@/components/link";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-colors";
+  "inline-flex items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap transition-colors";
 
 const sizes = {
-  md: "px-4 py-2.5",
-  sm: "px-3 py-1.5",
+  lg: "min-h-12 px-4 text-base sm:px-5",
+  md: "px-4 py-2.5 text-sm",
+  sm: "px-3 py-1.5 text-sm",
 } as const;
 
 const variants = {
-  primary: "bg-accent text-accent-contrast hover:bg-fg hover:text-bg",
+  primary: "bg-accent text-accent-contrast hover:bg-accent/85",
   secondary: "border border-border-strong text-fg hover:border-fg",
   ghost: "text-fg-muted hover:text-fg",
 } as const;

@@ -4,6 +4,7 @@
  * Design tokens — the single place for colors, type and spacing.
  * Dark is the default theme; `data-theme="light"` on <html> switches.
  * Every text/background pair below is checked for WCAG AA (≥ 4.5:1).
+ * The accent is ink, not a hue: on the home page only the projects bring color.
  */
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
@@ -11,31 +12,31 @@
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0b0d10;
-  --bg-elev: #12151a;
-  --bg-sunken: #08090b;
-  --fg: #e6e8eb;
-  --fg-muted: #a3abb5;
-  --fg-subtle: #8a939e;
-  --border: #1f242b;
-  --border-strong: #2f363f;
-  --accent: #7ee2a8;
-  --accent-contrast: #06130c;
+  --bg: #0e0c0b;
+  --bg-elev: #171412;
+  --bg-sunken: #0a0908;
+  --fg: #f2ece2;
+  --fg-muted: #b8aea1;
+  --fg-subtle: #988d80;
+  --border: #28221f;
+  --border-strong: #403832;
+  --accent: #f2ece2;
+  --accent-contrast: #0e0c0b;
   --warn: #f2c14e;
   --grid-dot: rgb(255 255 255 / 0.06);
 }
 
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #f7f7f4;
+  --bg: #f7f3ec;
   --bg-elev: #ffffff;
-  --bg-sunken: #eeeeea;
-  --fg: #101317;
-  --fg-muted: #4a525c;
-  --fg-subtle: #5c6570;
-  --border: #e2e2dd;
-  --border-strong: #cbcbc5;
-  --accent: #0b7a4b;
+  --bg-sunken: #efe9df;
+  --fg: #17130f;
+  --fg-muted: #574d43;
+  --fg-subtle: #6a5f54;
+  --border: #e5ddd1;
+  --border-strong: #cfc5b7;
+  --accent: #17130f;
   --accent-contrast: #ffffff;
   --warn: #8a5a00;
   --grid-dot: rgb(0 0 0 / 0.07);
@@ -56,6 +57,8 @@
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-gloock), ui-serif, Georgia, serif;
+  --font-pixel: var(--font-geist-pixel), ui-monospace, SFMono-Regular, monospace;
 }
 
 @theme {

@@ -18,12 +18,12 @@ const fonts = Promise.all([
 
 // Dark-theme tokens from globals.css (OG images can't read CSS variables).
 const colors = {
-  bg: "#0b0d10",
-  fg: "#e6e8eb",
-  muted: "#a3abb5",
-  subtle: "#8a939e",
-  border: "#2f363f",
-  accent: "#7ee2a8",
+  bg: "#0e0c0b",
+  fg: "#f2ece2",
+  muted: "#b8aea1",
+  subtle: "#988d80",
+  border: "#403832",
+  accent: "#f2ece2",
   warn: "#f2c14e",
 };
 

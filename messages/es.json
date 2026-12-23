@@ -28,11 +28,26 @@
     "name": "Carlo",
     "headline": "Páginas web, catálogos con pedidos por WhatsApp y sistemas a la medida para negocios en México.",
     "subline": "Desarrollo web y automatización · Co-founder de Ápice HQ · México (GMT-6)",
-    "secondaryCta": "Ver proyectos"
+    "pricesCta": "Ver precios",
+    "touch": "Tócalo."
+  },
+  "experience": {
+    "open": "Abrir el cofre",
+    "close": "Cerrar el cofre",
+    "system": "Cómo funciona {project}",
+    "wantOne": "Quiero algo así",
+    "wantOneMessage": "Hola Carlo, vi {project} en tu portafolio y quiero algo así para mi negocio.",
+    "offline": {
+      "cut": "Quitar el internet",
+      "restore": "Regresar el internet",
+      "online": "Cada cobro llega al panel del dueño.",
+      "offline": "La tablet sigue cobrando y guarda todo.",
+      "waiting": "Cobros guardados",
+      "note": "Demostración"
+    }
   },
   "work": {
     "eyebrow": "Proyectos seleccionados",
-    "title": "Sistemas que negocios reales usan todos los días.",
     "readCase": "Leer el caso",
     "status": {
       "production": "En producción",
@@ -42,8 +57,7 @@
     "client": "Cliente",
     "year": "Año",
     "role": "Rol",
-    "statusLabel": "Estado",
-    "diagramLabel": "Flujo simplificado"
+    "statusLabel": "Estado"
   },
   "moreProjects": {
     "eyebrow": "Más proyectos",

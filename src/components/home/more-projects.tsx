@@ -35,7 +35,7 @@ export async function MoreProjects() {
                       href={link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm text-fg hover:text-accent"
+                      className="inline-flex items-center gap-1.5 text-sm text-fg underline-offset-4 hover:underline"
                     >
                       {t("externalLink")}
                       <span className="sr-only"> {project.title}</span>

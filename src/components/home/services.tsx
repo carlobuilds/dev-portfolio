@@ -8,7 +8,7 @@ export async function Services() {
   const items = t.raw("items") as Service[];
 
   return (
-    <Section id="services" index="02" eyebrow={t("eyebrow")} title={t("title")}>
+    <Section id="services" eyebrow={t("eyebrow")} title={t("title")}>
       <ul className="grid gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-3">
         {items.map((service) => (
           <li key={service.title} className="flex flex-col gap-4 bg-bg p-6 md:p-7">

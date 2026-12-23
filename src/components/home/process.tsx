@@ -10,7 +10,7 @@ export async function Process() {
   const steps = t.raw("steps") as Step[];
 
   return (
-    <Section id="process" index="04" eyebrow={t("eyebrow")} title={t("title")}>
+    <Section id="process" eyebrow={t("eyebrow")} title={t("title")}>
       <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {steps.map((step, index) => (
           <li
@@ -30,7 +30,7 @@ export async function Process() {
             {step.highlight ? (
               <Link
                 href={t("highlightHref")}
-                className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm text-fg hover:text-accent"
+                className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm text-fg underline-offset-4 hover:underline"
               >
                 {t("highlightNote")}
                 <ArrowIcon />

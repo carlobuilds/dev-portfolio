@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { Experience } from "@/components/experience";
 import { About } from "@/components/home/about";
 import { Contact } from "@/components/home/contact";
-import { Hero } from "@/components/home/hero";
 import { MoreProjects } from "@/components/home/more-projects";
 import { Pricing } from "@/components/home/pricing";
 import { Process } from "@/components/home/process";
-import { SelectedWork } from "@/components/home/selected-work";
 import { Services } from "@/components/home/services";
 import { JsonLd } from "@/components/json-ld";
 import { isTodo, site } from "@/config/site";
@@ -58,8 +57,7 @@ export default async function HomePage({ params }: Props) {
   return (
     <>
       <JsonLd data={person} />
-      <Hero />
-      <SelectedWork work={work} />
+      <Experience work={work} />
       <MoreProjects />
       <Services />
       <Pricing />

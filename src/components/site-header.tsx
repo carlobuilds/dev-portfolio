@@ -32,7 +32,7 @@ export async function SiteHeader() {
           className="flex items-baseline gap-2 text-[15px] font-semibold tracking-tight text-fg"
         >
           {site.name}
-          <span aria-hidden="true" className="hidden font-mono text-xs font-normal text-fg-subtle sm:inline">
+          <span aria-hidden="true" className="hidden font-mono text-xs font-normal text-fg-subtle lg:inline">
             / {tMeta("jobTitle")}
           </span>
         </Link>

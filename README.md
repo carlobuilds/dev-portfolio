@@ -25,6 +25,9 @@ npm run build        # blocked while placeholders remain — see below
 | Deploy (Docker, Traefik, script) | `Dockerfile`, `docker-compose.yml`, `deploy.sh`, [`docs/DEPLOY.md`](docs/DEPLOY.md) |
 | Design tokens (colors, type, spacing, dark/light) | `src/app/globals.css` |
 | Case-study components | `src/components/mdx/` |
+| Particle shapes, colors and feel | `src/lib/particles/forms.ts` |
+| Particle engine (WebGL2, no library) | `src/lib/particles/engine.ts` |
+| Home experience (cover, projects, "open the hood") | `src/components/experience/` |
 | Original spec | `docs/PORTFOLIO_SPEC.md` |
 
 No copy is hard-coded in components: change text in `messages/` or `content/`.
@@ -37,15 +40,18 @@ Frontmatter:
 
 ```yaml
 title: "Hanami Hair Studio"
-summary: "One sentence. Shown on the home card, the case header and as the meta description."
-tags: ["n8n", "Multi-agent"]           # 3–4, shown on the card
-cover: ""                              # optional image in /public, e.g. /images/work/hanami.png
-order: 1                               # position on the home page (1 = featured card)
+summary: "One sentence. Shown when the project is opened on the home page, in the case header and as the meta description."
+pitch: "The project in one short sentence, for the home page."
+touch: "Comb it."                      # optional, invitation to touch the particles
+fact: "223 appointments booked by the bot"  # optional, one real figure; never invented
+tags: ["n8n", "Multi-agent"]           # 3–4, shown in the case header
+cover: ""                              # optional image in /public; no page shows it right now
+order: 1                               # position on the home page
 status: "production"                   # or "in-development"
 client: "Hanami Hair Studio"           # or "internal"
 year: "2025–2026"
 role: "UI/UX design, frontend…"        # optional
-flow: ["Instagram DM", "Intent router", "Specialist agents", "Calendar · RAG"]  # card diagram when there's no cover
+flow: ["Instagram DM", "Intent router", "Specialist agents", "Calendar · RAG"]  # the system the particles draw
 ```
 
 Components available inside MDX (no imports needed):
@@ -126,6 +132,7 @@ After that, `./deploy.sh` publishes the last commit (checks → upload → build
 - **i18n:** `localePrefix: "as-needed"`. No Accept-Language redirect and no locale cookie: the URL decides the language, and the site sets no cookies. Locale-aware links are resolved on the server (`src/components/link.tsx`), so no i18n runtime ships to the browser.
 - **SEO:** per-page metadata with `hreflang` alternates, generated Open Graph images (`next/og`) for the home and every case study, `sitemap.xml`, `robots.txt`, and a JSON-LD `Person` on the home page.
 - **Theme:** dark by default; the light/dark choice is kept in `localStorage` and applied before first paint.
-- **Accessibility:** skip link, visible focus rings, AA contrast in both themes (checked for every text/background token pair), `prefers-reduced-motion` respected.
-- **Performance:** every page and OG image is statically generated. Fonts are Latin-subset Geist via `next/font`; Mermaid is loaded lazily only on case studies. Local Lighthouse 13 (mobile) on the production build: Performance 98–99, Accessibility 100, Best Practices 100.
+- **Accessibility:** skip link, visible focus rings, AA contrast in both themes (checked for every text/background token pair), `prefers-reduced-motion` respected (the particles draw each shape once and stay still).
+- **Particles:** one swarm fixed behind the scroll takes the shape of each project (`FORM_OF_WORK` maps slug → shape; a new case without one gets the cover's). Opening a project makes the same particles draw its `flow`, tracking the HTML labels. The engine is loaded after the first paint, pauses off-screen, and drops particles if the phone can't hold the frame rate. Without WebGL the text, links and lists stay.
+- **Performance:** every page and OG image is statically generated. Fonts are Latin subsets via `next/font` (Geist for text, Gloock for titles, Geist Pixel for labels); Mermaid is loaded lazily only on case studies.
 - **Security:** Content-Security-Policy (script origins limited to this site plus the configured analytics host), `X-Frame-Options: DENY`, `nosniff`, a strict referrer policy and HSTS (set by Traefik). The container runs as a non-root user on a read-only filesystem.

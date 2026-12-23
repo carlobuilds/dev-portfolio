@@ -28,11 +28,26 @@
     "name": "Carlo",
     "headline": "Websites, catalogs with WhatsApp ordering and custom systems for small businesses.",
     "subline": "Web development & automation · Co-founder of Ápice HQ · Mexico (GMT-6), working remote",
-    "secondaryCta": "See my work"
+    "pricesCta": "See pricing",
+    "touch": "Touch it."
+  },
+  "experience": {
+    "open": "Open the hood",
+    "close": "Close the hood",
+    "system": "How {project} works",
+    "wantOne": "I want something like this",
+    "wantOneMessage": "Hi Carlo, I saw {project} in your portfolio and I'd like something like it for my business.",
+    "offline": {
+      "cut": "Cut the internet",
+      "restore": "Bring it back",
+      "online": "Every payment reaches the owner's dashboard.",
+      "offline": "The tablet keeps charging and saves everything.",
+      "waiting": "Payments saved",
+      "note": "Demo"
+    }
   },
   "work": {
     "eyebrow": "Selected work",
-    "title": "Systems real businesses use every day.",
     "readCase": "Read the case study",
     "status": {
       "production": "In production",
@@ -42,8 +57,7 @@
     "client": "Client",
     "year": "Year",
     "role": "Role",
-    "statusLabel": "Status",
-    "diagramLabel": "Simplified flow"
+    "statusLabel": "Status"
   },
   "moreProjects": {
     "eyebrow": "More projects",
