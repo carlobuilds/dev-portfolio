@@ -125,9 +125,3 @@ docker compose -f docker-compose.yml -f deploy/compose.caddy.yml up -d --build
 | El build se detiene en `check-todos` | Quedó un `[TODO…` o `<Todo>` en el contenido | `npm run todos` en local lo lista |
 | El build muere sin mensaje (`Killed`) | Falta de RAM en el VPS durante `next build` | Agrega swap (`fallocate -l 2G /swapfile …`) y reintenta |
 | Bucle de redirecciones 307 fuera de Docker | Next enlazado a `127.0.0.1` reescribe hacia `localhost` | Corre con `HOSTNAME=0.0.0.0` (la imagen ya lo hace) |
-
-## CI
-
-`.github/workflows/ci.yml` corre en cada push: lint, tipos, placeholders,
-build, y además **construye la imagen Docker, la arranca en solo lectura y
-prueba las rutas**. No tiene acceso al VPS. Si CI está en rojo, no despliegues.

@@ -33,18 +33,20 @@ export const site = {
 
   links: {
     /**
-     * Main call to action (the site sells to Mexican businesses first).
-     * International format, digits only: 52 + 10-digit number. Required.
+     * Optional. International format, digits only: 52 + 10-digit number.
+     * When set, it replaces the email as the main contact button.
      */
-    whatsapp: "[TODO: Carlo — WhatsApp number, 52 + 10 digits]",
-    /** Calendly or Cal.com. Optional: without it, "Book a call" becomes "Email me". */
+    whatsapp: "",
+    /** Calendly or Cal.com. Optional: the second contact button. */
     booking: "https://calendly.com/carlogarzamx",
     /** Public contact email. Required. */
     email: "carlogarzamx@gmail.com",
     /** Optional. */
     linkedin: "https://www.linkedin.com/in/carlo-davila-b42368293/",
     /** Optional. */
-    github: "https://github.com/BLOW3ED",
+    github: "https://github.com/carlobuilds",
+    /** Optional. Full address of the profile. */
+    instagram: "",
   },
 
   /** Professional photo in /public, e.g. "/images/carlo.jpg". Optional. */

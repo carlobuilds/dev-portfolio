@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Gloock } from "next/font/google";
+import localFont from "next/font/local";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Analytics } from "@/components/analytics";
@@ -24,6 +25,23 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
+  display: "swap",
+  preload: false,
+});
+
+// Display serif: the cover and every title.
+const gloock = Gloock({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-gloock",
+  display: "swap",
+});
+
+// Loaded from the file, because geist/font/pixel would ship its five styles.
+const geistPixel = localFont({
+  src: "../../../node_modules/geist/dist/fonts/geist-pixel/GeistPixel-Square.woff2",
+  variable: "--font-geist-pixel",
+  weight: "500",
   display: "swap",
   preload: false,
 });
@@ -57,7 +75,7 @@ export async function generateMetadata({
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0b0d10",
+  themeColor: "#0e0c0b",
   colorScheme: "dark light",
 };
 
@@ -78,7 +96,7 @@ export default async function LocaleLayout({
       lang={locale}
       data-theme="dark"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${gloock.variable} ${geistPixel.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

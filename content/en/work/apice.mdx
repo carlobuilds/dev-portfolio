@@ -1,111 +1,60 @@
 ---
 title: "Ápice HQ"
-summary: "Two very different businesses under one brand — audiovisual production and digital infrastructure — and a site that sends each visitor down the right funnel before the first call."
-tags: ["React", "Vite", "Design system", "Accessibility"]
+summary: "Studio edits the videos people see. Infra, the side I run, builds what happens next: websites, agents and automations."
+pitch: "The company I co-founded. We make video, websites and AI agents for businesses."
+touch: "Touch it."
+kind: "own"
+url: "https://apicehq.com"
+urlLabel: "Visit Ápice"
+tags: ["Video", "Websites", "AI agents"]
 cover: ""
-order: 5
+order: 1
 status: "production"
 client: "Ápice HQ"
 year: "2026"
-role: "Web architecture, UI/UX design, conversion strategy"
-flow: ["apicehq.com", "Filmmaking · Infra", "Division funnel", "Qualified lead"]
+role: "I co-founded it and run Infra"
+flow: ["A Studio video", "Someone writes", "An agent answers", "Appointment booked"]
 ---
 
 <TLDR>
 
-- **What:** the website for [apicehq.com](https://apicehq.com): structure, design system, conversion strategy and the infrastructure it runs on.
-- **For:** Ápice HQ, the company I co-founded. I lead Ápice Infra.
-- **Result:** one landing page and funnel per division, and a perfect Lighthouse score for accessibility, best practices and SEO on mobile — on a site with a 3D hero.
+- **What:** a company that makes video, websites and AI agents for businesses.
+- **My part:** I co-founded it and run Infra, the systems side.
+- **Where:** [apicehq.com](https://apicehq.com), working remotely across Mexico.
 
 </TLDR>
 
-## Context
+## What it does
 
-Ápice combines two distinct businesses under one brand: audiovisual production (**Ápice Filmmaking**) and digital infrastructure, automation and AI (**Ápice Infra**).
+Studio makes what people see: video editing and AI video. Infra builds what happens next: the website, the agent that answers, and the automations that book and follow up.
 
-## The problem
+## The site
 
-Communicate two lines of business without confusing the prospect. Someone looking for a video shouldn't get lost among automation services — and someone looking for automation shouldn't have to scroll past a showreel to find it.
+I built Ápice's site too. On one of its pages, a yellow line and a blue one meet at the A of the logo. The chat is answered by an advisor made with n8n and Gemini, and every message reaches the team with the page it came from.
 
-## Architecture
+<Decision title="Measure without cookies" tradeoff="One more service to look after.">
 
-```mermaid
-flowchart TB
-  accTitle: apicehq.com structure
-  accDescr: A shared brand narrative on the home page leads to one landing page per division, Ápice Filmmaking and Ápice Infra. Each landing page has its own funnel ending in the contact form, so every lead arrives already classified as production or software.
-
-  HOME["apicehq.com<br/>shared brand narrative"] --> FILM["/filmmaking<br/>landing"]
-  HOME --> INFRA["/infra<br/>landing"]
-  FILM --> L1["Lead: audiovisual production"]
-  INFRA --> L2["Lead: software · automation · AI"]
-```
-
-- **Modular structure.** One landing page per division, each with its own funnel, tied together by a common brand narrative and a shared contact page.
-- **Visual direction.** Editorial typography, high contrast and restrained motion, on a custom design system built with React, Tailwind and Radix primitives.
-- **Accessibility.** A skip-to-content link, visible focus rings that adapt to dark sections, ARIA on the navigation and mobile menu, a labeled contact form with a live status region, and `prefers-reduced-motion` respected across the site's animations.
-- **Performance on a heavy site.** The 3D hero is split into its own chunk and loaded lazily, and its render loop pauses whenever it scrolls out of view. Images get multi-width WebP sets, `loading="lazy"` below the fold, `fetchpriority="high"` on the one that decides the largest paint, and explicit dimensions so nothing shifts while loading. Code is split per route.
-- **Infrastructure.** A React single-page app where every route gets its own prerendered HTML file with its title, description and Open Graph tags, plus a preload of that route's code. It's served as static files by nginx behind Traefik on a VPS, with security headers, pre-compressed assets and self-hosted, cookieless analytics.
-
-## Key decisions & trade-offs
-
-<Decision title="Separate funnels per division" tradeoff="Two funnels to maintain and measure instead of one.">
-
-Each lead arrives already classified — production or software — which simplifies the sale: the first conversation already starts in the right place.
-
-</Decision>
-
-<Decision title="A custom design system" tradeoff="More upfront design work than using a component library's defaults.">
-
-Two divisions with different audiences need to look like one company. A shared system of type, color and components keeps them consistent without making them identical.
-
-</Decision>
-
-<Decision title="Static files with a prerendered head per route, instead of a server" tradeoff="Page bodies render in the browser, so they depend on JavaScript; every content change needs a build and a deploy.">
-
-A marketing site doesn't need a server deciding anything per request. Google runs JavaScript, but the crawlers behind link previews on LinkedIn, WhatsApp, Slack and X don't — they only read the HTML — so each route ships its own file with its metadata already resolved. nginx serving static files is fast, cheap and hard to break.
-
-</Decision>
-
-<Decision title="Self-hosted analytics without cookies" tradeoff="One more service to run and back up.">
-
-Umami, on our own server, measures traffic without cookies or persistent identifiers — so the site needs no consent banner, and visitor data doesn't go to a third party.
+Visits are counted with Umami on our own server. The site needs no cookie notice, and the data goes to nobody else.
 
 </Decision>
 
 ## The hard part
 
-**After a deploy, returning visitors could get a blank page.**
+After publishing changes, a returning visitor could get a blank page. Their browser had kept the previous HTML, which asked for files the release had just deleted.
 
-**Why it happened.** Each route's `index.html` was served without a `Cache-Control` header. The deploy syncs files with `rsync`, which preserves modification times, so browsers applied heuristic caching and kept the old HTML. That old HTML pointed at JavaScript chunks with content hashes in their names — and the deploy's `--delete` had just removed them from the server. Old HTML, missing scripts: a blank page.
+Now the HTML is checked on every visit. Only files whose name changes with their content are kept forever.
 
-**The fix.** Two cache policies, decided by path:
-
-- `/assets/` — content-hashed files whose name changes when their content does — are cached forever as `immutable`.
-- Everything else (each route's HTML, the 404 page, `robots.txt`, the sitemap) is `no-cache, must-revalidate`: the browser can keep a copy, but must check it's current on every visit.
-
-**The trap inside the fix.** In nginx, `add_header` isn't inherited by a `location` block that declares its own. Setting `Cache-Control` inside the two locations would have silently dropped every security header from exactly those responses — which is all of them. The policy is resolved with a `map` instead and emitted once at the server level, next to the security headers, so nothing is overridden.
-
-## Results
-
-<Metrics>
-  <Metric label="Lighthouse · Accessibility (mobile)" value="100 / 100" note="Lighthouse 13, 3 runs, September 2026." />
-  <Metric label="Lighthouse · Best Practices and SEO (mobile)" value="100 / 100" note="Same runs, both categories." />
-  <Metric label="Cumulative Layout Shift" value="0" note="Same runs — every image has explicit dimensions." />
-</Metrics>
-
-## Stack
+## Made with
 
 <Stack>
 
 - React
 - TypeScript
 - Vite
-- React Router
-- Tailwind CSS · Radix
 - GSAP
 - three.js
-- nginx · Traefik
-- Umami
+- n8n
+- Gemini
 
 </Stack>
 

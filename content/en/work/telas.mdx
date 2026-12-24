@@ -1,101 +1,77 @@
 ---
-title: "Telas La Jalisciense"
-summary: "The catalog for a fabric and notions store in Fresnillo, Mexico: customers build their order on their phone and send it on WhatsApp, and the store runs it from an admin panel that follows the SICAR workflow it already knew."
-tags: ["Next.js", "Supabase", "WhatsApp ordering", "Inventory panel"]
+title: "Notions catalog"
+summary: "Customers build their order on their phone and it reaches the store's WhatsApp already written. The owner runs prices, photos and stock from her own panel."
+pitch: "Orders reach the store's WhatsApp already written."
+touch: "Move the light."
+kind: "client"
+tags: ["Next.js", "Supabase", "WhatsApp"]
 cover: ""
-order: 2
+order: 4
 status: "production"
-client: "Telas La Jalisciense"
+client: "A fabric and notions store in Fresnillo, Mexico"
 year: "2026"
-role: "Design, development, data model, photo pipeline and operations"
-flow: ["Catalog on the phone", "Order built", "Store's WhatsApp", "Panel & inventory"]
+role: "Design, development and photos"
+flow: ["Catalog on the phone", "Order built", "Store's WhatsApp", "Panel and stock"]
 ---
-
-<Todo>Carlo — confirm the store agrees to appear by name, with link and screenshots</Todo>
 
 <TLDR>
 
-- **What:** an online catalog with WhatsApp ordering, plus the panel where the store manages products, prices, photos and stock.
-- **For:** Telas La Jalisciense, a retail fabric and notions store in Fresnillo, Zacatecas.
-- **Result:** <Todo>Carlo — headline number, e.g. WhatsApp orders per week or items published</Todo>
+- **What:** a catalog with WhatsApp ordering, and the panel the store runs it from.
+- **For:** a fabric and notions store in Fresnillo, Zacatecas.
 
 </TLDR>
 
-## Context
-
-The store sells two very different things: fabric, cut by the meter, and notions (rhinestones, lace, flowers, buttons), sold by the piece, pair, bag or roll. Its customers buy on WhatsApp. <Todo>Carlo — how the store handled orders before the catalog</Todo>
-
 ## The problem
 
-A generic online store didn't fit. The sale closes on WhatsApp, where the customers already are, so a cart with online payment solved the wrong problem. Templates also don't understand that a button isn't sold by the meter, or that one product comes in eight colors with different photos. And the owner came from SICAR, a point-of-sale system common in Mexico: a panel that felt different from it would go unused.
+The store sells fabric by the meter and notions by the piece, pair, bag or roll. Its customers already bought on WhatsApp, so a cart with online payment solved nothing. And the owner comes from SICAR, a point-of-sale system with its own vocabulary.
 
-## Architecture
+## How it works
 
 ```mermaid
 flowchart LR
-  accTitle: How the catalog works
-  accDescr: The customer browses the catalog on her phone, builds an order and sends it to the store's WhatsApp with an order number. The store manages products, prices, photos and stock from a panel. Everything lives in Supabase, the source of truth.
+  accTitle: How an order arrives
+  accDescr: The customer builds an order in the catalog and sends it to the store's WhatsApp with a reference number. The store manages products, prices, photos and stock from a panel. Everything lives in the same database.
 
-  C["Customer<br/>catalog on the phone"] --> P["Order with number"]
+  C["Catalog"] --> P["Order with a reference"]
   P --> W["Store's WhatsApp"]
-  A["Store panel<br/>SICAR-style"] --> DB[("Supabase<br/>products · photos · stock")]
+  A["Panel"] --> DB[("Products, photos<br/>and stock")]
   DB --> C
   P --> DB
   classDef truth stroke-width:1.5px
   class DB truth
 ```
 
-- **Catalog.** Two catalogs, notions and fabric, with search that tolerates typos and understands the customers' own words, color and category filters that can be shared as a link, and a product page with zoom.
-- **Ordering.** Quantities in the right unit (half meters for fabric, pieces for buttons), a delivery choice, and the order sent to the store's WhatsApp with a number to find it later.
-- **Panel.** Items, stock in and out, physical counts, price changes by department and user roles (owner, staff, reviewer), with SICAR's vocabulary and keyboard shortcuts.
-- **Photos.** Every photo is kept as an original, and lightweight versions are generated for phones.
+Search forgives typos and understands the words customers use. Fabric is ordered in half meters, and a button is never split in two.
 
-## Key decisions & trade-offs
+## Decisions
 
-<Decision title="The order closes on WhatsApp, not with a checkout" tradeoff="The store confirms each order by hand.">
+<Decision title="Close the order on WhatsApp" tradeoff="The store confirms every order by hand.">
 
-Customers already bought on WhatsApp and the store wanted to keep talking to them. The catalog removes the tedious part: the message arrives with items, colors, quantities, prices and delivery already written.
+Customers were already there. The message arrives with items, colors, quantities and prices.
 
 </Decision>
 
-<Decision title="A panel that feels like SICAR" tradeoff="Less design freedom in the panel.">
+<Decision title="A panel that speaks like SICAR" tradeoff="Less freedom to design it.">
 
-The owner already knew SICAR. Using its words (Item, Code, Department, Stock) and its shortcuts meant the new panel wasn't another system to learn.
-
-</Decision>
-
-<Decision title="The unit of sale decides everything" tradeoff="Every screen has one more rule to respect.">
-
-One rule sets the price suffix, the quantity step and the minimum depending on whether it sells by meter, piece, pair or bag. A button is never ordered "by half", and fabric is always cut in half meters.
+It uses the same words and keyboard shortcuts, so the owner didn't have to learn another system.
 
 </Decision>
 
 ## The hard part
 
-**In a fabric store, the color is the product.** If a photo comes out paler or pinker than the real thing, the customer orders the wrong color.
+In a fabric store, color is the product. Cropping a photo in the browser can strip its color profile, and the pink on screen stops matching the one in the store.
 
-Cropping photos in the browser, the usual approach, recompresses them and drops the color profile, and on iPhone it also lowers the resolution. So the panel doesn't crop: the browser sends the original photo plus a rectangle, and the server cuts the full-resolution image without touching the color.
+So the browser sends the original photo with a rectangle and the server does the cut. The white background doesn't touch the photo either: it's a mask painted on top. Checking all 584 photos by eye turned up the cases where it failed, and each one has its own rule.
 
-The catalog's white background doesn't alter the photo either. A mask is computed for each photo from its own histogram, with no AI, and painted on top. Reviewing all 584 production photos by eye turned up three cases where it didn't work (non-black backgrounds, dark matte products, and see-through bowls or bags), and each one got its own rule.
-
-## Results
-
-<Metrics>
-  <Metric label="WhatsApp orders / week" value="[TODO: Carlo]" note="Counted by the panel's Usage screen, production only." />
-  <Metric label="Items published" value="[TODO: Carlo]" />
-  <Metric label="Photos reviewed one by one for the white background" value="584" note="Every production photo, November 2026." />
-</Metrics>
-
-## Stack
+## Made with
 
 <Stack>
 
 - Next.js
 - TypeScript
 - Tailwind CSS
-- Supabase (Postgres, Storage, Auth)
+- Supabase
 - sharp
-- Vercel
 
 </Stack>
 

@@ -53,6 +53,15 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    return [
+      // Cases the previous site had. They are linked from outside.
+      { source: "/:locale(es|en)?/work/:old(autojob|corebase)", destination: "/", permanent: true },
+      // Short addresses to say out loud. Not permanent: they may become pages.
+      { source: "/:slug(apice|mariposa)", destination: "/work/:slug", permanent: false },
+      { source: "/en/:slug(apice|mariposa)", destination: "/en/work/:slug", permanent: false },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

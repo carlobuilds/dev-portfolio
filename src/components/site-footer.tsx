@@ -32,7 +32,7 @@ export async function SiteFooter() {
             </ul>
           ) : null}
           <p className="font-mono text-xs text-fg-subtle">
-            {t("rights", { year: new Date().getFullYear() })} · {t("source")}
+            {t("rights", { year: new Date().getFullYear() })}
           </p>
         </div>
       </Container>

@@ -12,7 +12,7 @@ export async function About() {
   const showPhoto = hasPhoto || isPlaceholder(site.photo);
 
   return (
-    <Section id="about" index="05" eyebrow={t("eyebrow")}>
+    <Section id="about" eyebrow={t("eyebrow")}>
       <div
         className={`grid grid-cols-1 gap-8 md:gap-12 ${showPhoto ? "md:grid-cols-[220px_1fr]" : ""}`}
       >
@@ -34,7 +34,7 @@ export async function About() {
           </div>
         ) : null}
         <div className="max-w-prose space-y-4">
-          <h3 className="text-2xl font-semibold tracking-tight text-fg md:text-3xl">
+          <h3 className="font-display text-4xl leading-none text-fg md:text-5xl">
             {t("title")}
           </h3>
           {bio.map((paragraph) => (

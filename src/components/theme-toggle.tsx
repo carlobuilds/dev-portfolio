@@ -22,7 +22,7 @@ export function ThemeToggle({ label }: { label: string }) {
       onClick={toggle}
       aria-label={label}
       title={label}
-      className="grid size-8 place-items-center rounded-md border border-border text-fg-muted transition-colors hover:text-fg"
+      className="relative grid size-8 place-items-center after:absolute after:-inset-1.5 after:content-[''] rounded-md border border-border text-fg-muted transition-colors hover:text-fg"
     >
       {/* Sun: shown in dark mode (switches to light) */}
       <svg
