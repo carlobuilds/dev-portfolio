@@ -27,7 +27,7 @@ export function primaryCta(): PrimaryCta {
  * (production builds refuse to run while any remain).
  */
 export function contactLinks() {
-  const { email, linkedin, github } = site.links;
+  const { email, linkedin, github, instagram } = site.links;
   return [
     {
       key: "email" as const,
@@ -47,6 +47,12 @@ export function contactLinks() {
       href: isTodo(github) ? null : github,
       display: prettyUrl(github),
     },
+    {
+      key: "instagram" as const,
+      value: instagram,
+      href: isTodo(instagram) ? null : instagram,
+      display: prettyUrl(instagram),
+    },
   ].filter((link) => link.href || isPlaceholder(link.value));
 }
 
@@ -56,7 +62,7 @@ export function bookingLink(): string | null {
 }
 
 export function sameAsLinks(): string[] {
-  return [site.links.linkedin, site.links.github].filter((link) => !isTodo(link));
+  return [site.links.linkedin, site.links.github, site.links.instagram].filter((link) => !isTodo(link));
 }
 
 function prettyUrl(url: string) {

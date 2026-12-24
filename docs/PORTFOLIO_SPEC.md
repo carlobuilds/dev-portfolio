@@ -176,7 +176,7 @@ Metadatos en frontmatter: `title`, `summary`, `tags`, `cover`, `order`, `status`
 
 ## 8. More projects (tarjetas pequeñas)
 
-- **Telas La Jalisciense**: catálogo digital de telas (Next.js/Supabase, esquema tela → variante → fotos, pipeline de imágenes). `[TODO: Carlo — link o capturas, permiso del cliente]`
+- **Catálogo de una tienda de telas**: catálogo digital de telas (Next.js/Supabase, esquema tela → variante → fotos, pipeline de imágenes). `[TODO: Carlo — link o capturas, permiso del cliente]`
 - **Lead prospecting pipeline**: scraping de Google Maps con Apify + n8n para prospección B2B local.
 
 Cada tarjeta: título, 1 línea, tags, link externo si existe.
@@ -218,7 +218,7 @@ Cada tarjeta: título, 1 línea, tags, link externo si existe.
 - [ ] Link de Calendly/Cal.com, email, LinkedIn, GitHub
 - [ ] **Métricas** de Hanami, AutoJob y (si aplica) Corebase. Esto es lo que más vende
 - [ ] Capturas/video corto de HanamiBot en acción (conversación real anonimizada)
-- [ ] Permiso por escrito de Hanami y Telas La Jalisciense para aparecer con nombre
+- [ ] Permiso por escrito de Hanami y de la tienda de telas para aparecer con nombre
 - [ ] Detalles técnicos marcados como `[TODO]` en §7
 
 ## 13. Después del lanzamiento (fuera de v1)

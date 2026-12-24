@@ -1,9 +1,9 @@
 ---
 title: "Hanami Hair Studio"
-summary: "Clients ask by message and HanamiBot answers with the salon's real prices and calendar. It started on Instagram and now lives in the studio's app too."
-pitch: "A salon that books itself while the owner cuts hair."
+summary: "Clients wrote on Instagram and HanamiBot answered with the salon's real prices and calendar. Since November, booking lives in the studio's app, and so does HanamiBot."
+pitch: "A bot that booked 223 appointments for a salon."
 touch: "Comb it."
-fact: "223 appointments booked by the bot"
+fact: "January to August 2026"
 kind: "client"
 tags: ["n8n", "Gemini", "Instagram", "Custom app"]
 cover: ""
@@ -17,7 +17,7 @@ flow: ["A client asks", "HanamiBot answers", "Code finds free slots", "Appointme
 
 <TLDR>
 
-- **What:** the salon's website, an assistant that answers and books, and the app where clients reserve.
+- **What:** the salon's website, an assistant that answers messages, and the app where clients reserve.
 - **For:** Hanami Hair Studio, in the historic center of Zacatecas, Mexico.
 - **Result:** the bot booked 223 appointments in under eight months. 91% were confirmed.
 
@@ -25,13 +25,13 @@ flow: ["A client asks", "HanamiBot answers", "Code finds free slots", "Appointme
 
 ## The problem
 
-The owner is the stylist and works alone. While she was cutting hair, messages piled up on Instagram, sometimes twenty at a time. She answered them at night and on Sundays, and most asked the same things: prices, length, deposit and whether there was a slot.
+The owner is the stylist and worked alone. While she was cutting hair, messages piled up on Instagram, sometimes twenty at a time. She answered them at night and on Sundays, and most asked the same things: prices, length, deposit and whether there was a slot.
 
 ## How it works
 
 ```mermaid
 flowchart TB
-  accTitle: How HanamiBot books
+  accTitle: How HanamiBot booked on Instagram
   accDescr: The Instagram message reaches n8n. A classifier decides what it is about and passes it to the booking agent or the color agent. The booking agent only offers the free slots that code calculates from the salon's calendar.
 
   IG["Instagram message"] --> CL{{"Classifier"}}
@@ -74,7 +74,6 @@ Now a code step subtracts the appointments from the salon's hours. The model can
 <Metrics>
   <Metric label="Appointments booked by the bot" value="223" note="January 3 to August 21, 2026. 202 confirmed and 17 cancelled." />
   <Metric label="Color assessments" value="113" note="February to August 2026, each with a summary for the owner." />
-  <Metric label="Average ticket" value="+40 to 60%" note="The salon's estimate, from offering a treatment with every haircut." />
 </Metrics>
 
 ## Made with

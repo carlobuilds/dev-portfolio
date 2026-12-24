@@ -32,15 +32,20 @@ export function Project({ id, form, title, pitch, summary, touch, fact, system, 
   const stage = useStage();
   const open = stage.open === id;
   const cut = open && stage.offline;
+  const heading = `font-display text-fg text-balance ${
+    lead
+      ? "pt-2 text-[clamp(3.75rem,20vw,6rem)] leading-[0.9] tracking-[-0.02em] whitespace-nowrap"
+      : "text-[2.5rem] leading-none md:text-6xl"
+  }`;
 
   return (
     <section id={id} data-form={form} aria-labelledby={`${id}-title`} className="relative scroll-mt-0">
-      <Container className="flex min-h-svh flex-col pt-20 pb-10 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-12 lg:py-20">
+      <Container className="flex min-h-svh flex-col pt-20 pb-10 max-lg:[@media(max-height:700px)]:pt-16 max-lg:[@media(max-height:700px)]:pb-5 lg:grid lg:grid-cols-[minmax(0,11fr)_minmax(0,13fr)] lg:items-center lg:gap-12 lg:py-20">
         {/* The system. The particles draw the nodes at each [data-dot]. */}
         <ol
           id={`${id}-system`}
           aria-label={labels.system}
-          className={`flex min-h-64 flex-1 flex-col justify-evenly transition-opacity duration-500 lg:min-h-0 lg:order-2 lg:h-[56svh] lg:flex-none lg:flex-row lg:items-stretch lg:justify-between ${
+          className={`flex min-h-56 flex-1 flex-col justify-evenly transition-opacity duration-500 lg:min-h-0 lg:order-2 lg:h-[56svh] lg:flex-none lg:flex-row lg:items-stretch lg:justify-between ${
             open ? "opacity-100 delay-300" : "invisible opacity-0"
           }`}
         >
@@ -67,35 +72,37 @@ export function Project({ id, form, title, pitch, summary, touch, fact, system, 
         </ol>
 
         <div className="relative lg:order-1">
-          {!open ? group : null}
-          {!open && touch ? (
-            <p aria-hidden="true" className="mb-5 hidden font-pixel text-sm text-fg-muted group-data-[particles=on]/stage:block">
-              {touch}
-            </p>
-          ) : null}
-          <h3
-            id={`${id}-title`}
-            className={`font-display text-fg text-balance ${
-              lead ? "pt-2 text-[clamp(3.75rem,20vw,6rem)] leading-[0.9] tracking-[-0.02em] whitespace-nowrap" : "text-[2.5rem] leading-none md:text-6xl"
-            }`}
-          >
-            {title}
-          </h3>
-          <p className={`mt-4 max-w-xl text-pretty ${open ? "text-base leading-relaxed text-fg-muted" : "text-xl leading-snug text-fg"}`}>
-            {open ? summary : pitch}
-          </p>
-          {!open && fact ? <p className="mt-3 font-pixel text-base text-fg-muted">{fact}</p> : null}
-
-          {open && offline ? (
-            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
-              <button type="button" className={button} onClick={() => stage.setOffline(!stage.offline)}>
-                {cut ? offline.restore : offline.cut}
-              </button>
-              <p role="status" className="max-w-64 text-sm text-fg-muted">
-                {cut ? offline.offline : offline.online} ({offline.note})
-              </p>
+          {/* Both texts share one cell, so opening a project never changes its
+              height: nothing jumps, and links to a project land in place. */}
+          <div className="grid items-end">
+            <div className={`col-start-1 row-start-1 ${open ? "invisible" : ""}`}>
+              {group}
+              {touch ? (
+                <p
+                  aria-hidden="true"
+                  className={`mb-5 font-pixel text-sm text-fg-muted ${
+                    open ? "" : "invisible group-data-[particles=on]/stage:visible"
+                  }`}
+                >
+                  {touch}
+                </p>
+              ) : null}
+              <h3 id={`${id}-title`} className={heading}>
+                {title}
+              </h3>
+              <p className="mt-4 max-w-xl text-xl leading-snug text-fg text-pretty">{pitch}</p>
+              {fact ? <p className="mt-3 font-pixel text-base text-fg-muted">{fact}</p> : null}
             </div>
-          ) : null}
+            <div className={`col-start-1 row-start-1 ${open ? "" : "invisible"}`}>
+              <h3 className={heading}>{title}</h3>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-fg-muted text-pretty">{summary}</p>
+              {offline ? (
+                <p role="status" className="mt-3 max-w-xl text-sm text-fg-muted">
+                  {cut ? offline.offline : offline.online} ({offline.note})
+                </p>
+              ) : null}
+            </div>
+          </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-2 sm:gap-3">
             {visit}
@@ -106,9 +113,25 @@ export function Project({ id, form, title, pitch, summary, touch, fact, system, 
               aria-controls={`${id}-system`}
               onClick={() => stage.toggle(id)}
             >
-              {open ? labels.close : labels.open}
+              {/* As wide as the longer label, so the row never rewraps. */}
+              <span className="grid justify-items-center">
+                <span className={`col-start-1 row-start-1 ${open ? "invisible" : ""}`}>{labels.open}</span>
+                <span className={`col-start-1 row-start-1 ${open ? "" : "invisible"}`}>{labels.close}</span>
+              </span>
+              <span className="sr-only">: {title}</span>
             </button>
-            {open ? null : read}
+            <span className="grid items-center">
+              <span className={`col-start-1 row-start-1 ${open ? "invisible" : ""}`}>{read}</span>
+              {offline ? (
+                <button
+                  type="button"
+                  className={`col-start-1 row-start-1 ${button} ${open ? "invisible group-data-[particles=on]/stage:visible" : "invisible"}`}
+                  onClick={() => stage.setOffline(!stage.offline)}
+                >
+                  {cut ? offline.restore : offline.cut}
+                </button>
+              ) : null}
+            </span>
           </div>
         </div>
       </Container>

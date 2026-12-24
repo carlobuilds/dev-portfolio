@@ -51,13 +51,13 @@ export async function Contact() {
 
         <dl className="divide-y divide-border border-y border-border">
           {contactLinks().map((link) => (
-            <div key={link.key} className="flex items-center justify-between gap-4 py-3">
+            <div key={link.key} className="flex items-center justify-between gap-4">
               <dt className="text-sm text-fg-subtle">{t(link.key)}</dt>
               <dd className="min-w-0 truncate text-right text-sm">
                 {link.href ? (
                   <a
                     href={link.href}
-                    className="text-fg underline decoration-border-strong underline-offset-4 hover:decoration-accent"
+                    className="inline-block py-3 text-fg underline decoration-border-strong underline-offset-4 hover:decoration-accent"
                     {...(link.key === "email" ? {} : { target: "_blank", rel: "noopener noreferrer" })}
                   >
                     {link.display}

@@ -45,6 +45,8 @@ export const site = {
     linkedin: "https://www.linkedin.com/in/carlo-davila-b42368293/",
     /** Optional. */
     github: "https://github.com/carlobuilds",
+    /** Optional. Full address of the profile. */
+    instagram: "",
   },
 
   /** Professional photo in /public, e.g. "/images/carlo.jpg". Optional. */

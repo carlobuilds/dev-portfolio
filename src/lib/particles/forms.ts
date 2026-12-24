@@ -422,7 +422,7 @@ function apex(count: number): Form {
       const s = left ? -1 : 1;
       const spread = 0.05 * t;
       put(
-        s * t * 1.5 + (rand() - 0.5) * spread,
+        s * t * 1.2 + (rand() - 0.5) * spread,
         0.68 - t * t * 0.75 + (rand() - 0.5) * spread,
         -t * 0.9,
         left ? yellow : blue,

@@ -6,7 +6,7 @@ import { ogContentType, ogSize, renderOgImage } from "@/lib/og";
 
 export const size = ogSize;
 export const contentType = ogContentType;
-export const alt = `${site.name}, founder and developer of ideas`;
+export const alt = site.name;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -14,11 +14,7 @@ export function generateStaticParams() {
 
 export default async function Image({ params }: { params: Promise<{ locale: string }> }) {
   const locale = resolveLocale((await params).locale);
-  const tHero = await getTranslations({ locale, namespace: "hero" });
+  const tMeta = await getTranslations({ locale, namespace: "meta" });
 
-  return renderOgImage({
-    title: site.name,
-    description: tHero("headline"),
-    footer: tHero("subline"),
-  });
+  return renderOgImage({ form: "wave", title: site.name, line: tMeta("jobTitle") });
 }

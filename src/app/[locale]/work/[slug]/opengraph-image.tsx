@@ -1,14 +1,14 @@
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
 import { site } from "@/config/site";
 import { routing } from "@/i18n/routing";
 import { resolveLocale } from "@/lib/i18n";
 import { ogContentType, ogSize, renderOgImage } from "@/lib/og";
+import { FORM_OF_WORK } from "@/lib/particles/forms";
 import { getWork, getWorkSlugs } from "@/lib/work";
 
 export const size = ogSize;
 export const contentType = ogContentType;
-export const alt = `A project by ${site.name}`;
+export const alt = site.name;
 
 export async function generateStaticParams() {
   const params = await Promise.all(
@@ -29,16 +29,9 @@ export default async function Image({
   const entry = await getWork(locale, slug);
   if (!entry) notFound();
 
-  const [tMeta, tStatus] = await Promise.all([
-    getTranslations({ locale, namespace: "meta" }),
-    getTranslations({ locale, namespace: "work.status" }),
-  ]);
-
   return renderOgImage({
-    eyebrow: tMeta("caseStudy"),
+    form: FORM_OF_WORK[entry.meta.slug] ?? "wave",
     title: entry.meta.title,
-    description: entry.meta.pitch,
-    footer: `${site.name}, ${tMeta("jobTitle").toLowerCase()}`,
-    status: { label: tStatus(entry.meta.status), live: entry.meta.status === "production" },
+    line: entry.meta.pitch,
   });
 }

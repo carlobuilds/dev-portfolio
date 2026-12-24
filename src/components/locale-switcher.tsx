@@ -37,7 +37,7 @@ export function LocaleSwitcher({
                 lang={locale.code}
                 aria-current={active ? "true" : undefined}
                 aria-label={locale.label}
-                className={`block rounded px-2 py-1 uppercase transition-colors ${
+                className={`relative block rounded px-2 py-1 uppercase after:absolute after:-inset-x-0.5 after:-inset-y-2.5 after:content-[''] transition-colors ${
                   active ? "bg-bg-elev text-fg" : "text-fg-muted hover:text-fg"
                 }`}
               >

@@ -123,12 +123,12 @@ scp .env.example root@76.13.106.210:/var/www/portfolio/.env
 ./deploy.sh
 ```
 
-After that, `./deploy.sh` publishes the last commit (checks → upload → build on the server → health check → automatic rollback if unhealthy). Full guide, rollback, analytics, custom domains and troubleshooting: [docs/DEPLOY.md](docs/DEPLOY.md). CI (`.github/workflows/ci.yml`) builds and smoke-tests the Docker image on every push.
+After that, `./deploy.sh` publishes the last commit (checks → upload → build on the server → health check → automatic rollback if unhealthy). Full guide, rollback, analytics, custom domains and troubleshooting: [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Implementation notes
 
 - **i18n:** `localePrefix: "as-needed"`. No Accept-Language redirect and no locale cookie: the URL decides the language, and the site sets no cookies. Locale-aware links are resolved on the server (`src/components/link.tsx`), so no i18n runtime ships to the browser.
-- **SEO:** per-page metadata with `hreflang` alternates, generated Open Graph images (`next/og`) for the home and every case study, `sitemap.xml`, `robots.txt`, and a JSON-LD `Person` on the home page.
+- **SEO:** per-page metadata with `hreflang` alternates, Open Graph images (`next/og`) for the home and every case study, made of a capture of its particles (`src/assets/og/{form}.jpg`, 1200×630) and its name in Gloock, with everything inside the center square that chats crop to, `sitemap.xml`, `robots.txt`, and a JSON-LD `Person` on the home page.
 - **Theme:** dark by default; the light/dark choice is kept in `localStorage` and applied before first paint.
 - **Accessibility:** skip link, visible focus rings, AA contrast in both themes (checked for every text/background token pair), `prefers-reduced-motion` respected (the particles draw each shape once and stay still).
 - **Particles:** one swarm fixed behind the scroll takes the shape of each project (`FORM_OF_WORK` maps slug to shape; a new case without one gets the cover's). Mariposa's figure, axes and flight equation are the ones in the instrument (`figure.ts`). Opening a project makes the same particles draw its `flow`, tracking the HTML labels. The engine is loaded after the first paint, pauses off-screen, and drops particles if the phone can't hold the frame rate. Without WebGL the text, links and lists stay.

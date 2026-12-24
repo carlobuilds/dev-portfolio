@@ -89,7 +89,7 @@ export async function Experience({ work }: { work: WorkMeta[] }) {
           <p className="font-display text-[clamp(6.5rem,34vw,19rem)] leading-[0.8] tracking-[-0.03em] text-fg">
             {tHero("name")}
           </p>
-          <p className="mt-6 font-pixel text-sm whitespace-nowrap text-fg-muted md:mt-0 md:self-center">{tHero("touch")}</p>
+          <p className="mt-6 invisible font-pixel text-sm whitespace-nowrap text-fg-muted group-data-[particles=on]/stage:visible md:mt-0 md:self-center">{tHero("touch")}</p>
         </Container>
         {/* Fades the swarm out behind the words. */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-bg from-35% to-transparent md:h-1/2" />

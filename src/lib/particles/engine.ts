@@ -67,6 +67,9 @@ const RINGS = 0.4;
 const PACKETS = 11;
 /** The rest of the messengers draw the path between nodes. */
 const inPacket = (i: number) => i % 7 < 5;
+/** Where a messenger starts along the four nodes: most, together in a packet. */
+const startOfTrip = (i: number, luck: number) =>
+  3 * (inPacket(i) ? (i % PACKETS) / PACKETS + luck * 0.012 : luck);
 /** 0–1, spread evenly over the indices, so dropping particles keeps the shares. */
 const roleOf = (i: number) => (i * 0.61803398875) % 1;
 
@@ -130,7 +133,7 @@ export class ParticleEngine {
     for (let i = 0; i < count; i++) {
       this.seed[i * 2] = Math.random();
       this.seed[i * 2 + 1] = Math.random();
-      this.trip[i] = 3 * (inPacket(i) ? (i % PACKETS) / PACKETS + Math.random() * 0.012 : Math.random());
+      this.trip[i] = startOfTrip(i, this.seed[i * 2]);
     }
     this.form = this.load("wave");
     this.look = this.form.look.slice();
@@ -202,13 +205,28 @@ export class ParticleEngine {
   }
 
   setOffline(offline: boolean) {
-    if (this.offline && !offline) {
+    if (this.still && offline !== this.offline) this.settleTrips(offline);
+    else if (this.offline && !offline) {
       // Whatever was waiting leaves in order, packet by packet.
       for (let i = 0; i < this.count; i++) {
         if (this.trip[i] === 1) this.trip[i] = 1 + (inPacket(i) ? (i % PACKETS) / PACKETS + this.seed[i * 2] * 0.012 : this.seed[i * 2 + 1]);
       }
     }
     this.offline = offline;
+  }
+
+  /** Without motion nothing travels: put the packets where they would be. */
+  private settleTrips(offline: boolean) {
+    let held = 0;
+    let all = 0;
+    for (let i = 0; i < this.count; i++) {
+      this.trip[i] = startOfTrip(i, this.seed[i * 2]);
+      if (offline && this.trip[i] <= 1) this.trip[i] = 1;
+      if (i >= this.drawn || roleOf(i) < DUST + RINGS) continue;
+      all++;
+      if (this.trip[i] === 1) held++;
+    }
+    this.waiting = all ? Math.round((held / all) * PACKETS) : 0;
   }
 
   private disturb() {

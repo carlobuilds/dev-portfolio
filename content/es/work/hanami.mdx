@@ -1,9 +1,9 @@
 ---
 title: "Hanami Hair Studio"
-summary: "Las clientas preguntan por mensaje y HanamiBot contesta con los precios y la agenda reales del salón. Empezó en Instagram y ahora también vive en la app del estudio."
-pitch: "Un salón que agenda solo mientras la dueña corta cabello."
+summary: "Las clientas escribían por Instagram y HanamiBot contestaba con los precios y la agenda reales del salón. Desde noviembre las citas viven en la app del estudio, y HanamiBot también."
+pitch: "Un bot que agendó 223 citas para un salón."
 touch: "Péinalo."
-fact: "223 citas agendadas por el bot"
+fact: "De enero a agosto de 2026"
 kind: "client"
 tags: ["n8n", "Gemini", "Instagram", "App propia"]
 cover: ""
@@ -17,7 +17,7 @@ flow: ["La clienta pregunta", "HanamiBot contesta", "El código busca horas libr
 
 <TLDR>
 
-- **Qué es:** el sitio del salón, un asistente que contesta y agenda, y la app donde las clientas apartan su cita.
+- **Qué es:** el sitio del salón, un asistente que contesta mensajes, y la app donde las clientas apartan su cita.
 - **Para quién:** Hanami Hair Studio, en el Centro Histórico de Zacatecas.
 - **Resultado:** el bot agendó 223 citas en menos de ocho meses. El 91% se confirmó.
 
@@ -25,13 +25,13 @@ flow: ["La clienta pregunta", "HanamiBot contesta", "El código busca horas libr
 
 ## El problema
 
-La dueña es la estilista y atiende sola. Mientras cortaba, los mensajes se juntaban en Instagram, a veces veinte a la vez. Los contestaba en la noche y los domingos, y casi todos preguntaban lo mismo: precios, duración, anticipo y si había lugar.
+La dueña es la estilista y atendía sola. Mientras cortaba, los mensajes se juntaban en Instagram, a veces veinte a la vez. Los contestaba en la noche y los domingos, y casi todos preguntaban lo mismo: precios, duración, anticipo y si había lugar.
 
 ## Cómo funciona
 
 ```mermaid
 flowchart TB
-  accTitle: Cómo agenda HanamiBot
+  accTitle: Cómo agendaba HanamiBot en Instagram
   accDescr: El mensaje de Instagram llega a n8n. Un clasificador decide de qué se trata y lo pasa al agente de citas o al de color. El agente de citas solo ofrece las horas libres que calcula el código sobre la agenda del salón.
 
   IG["Mensaje de Instagram"] --> CL{{"Clasificador"}}
@@ -74,7 +74,6 @@ Ahora un paso de código resta las citas del horario del salón. El modelo solo 
 <Metrics>
   <Metric label="Citas agendadas por el bot" value="223" note="Del 3 de enero al 21 de agosto de 2026. 202 confirmadas y 17 canceladas." />
   <Metric label="Valoraciones de color" value="113" note="De febrero a agosto de 2026, cada una con su resumen para la dueña." />
-  <Metric label="Ticket promedio" value="+40 a 60%" note="Estimación del salón, por ofrecer hidratación en cada cita de corte." />
 </Metrics>
 
 ## Hecho con

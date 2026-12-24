@@ -3,8 +3,7 @@
     "title": "Carlo, founder and developer of ideas",
     "titleTemplate": "%s | Carlo",
     "description": "I co-founded Ápice HQ and I'm making Mariposa, an instrument for Logic Pro that comes apart into butterflies. Zacatecas, Mexico.",
-    "jobTitle": "Founder and developer of ideas",
-    "caseStudy": "Project"
+    "jobTitle": "Founder and developer of ideas"
   },
   "nav": {
     "skipToContent": "Skip to content",
@@ -25,7 +24,7 @@
   "hero": {
     "name": "Carlo",
     "headline": "Founder and developer of ideas.",
-    "subline": "I co-founded Ápice HQ and I'm making Mariposa, from Zacatecas, Mexico.",
+    "subline": "I co-founded Ápice, a video, web and AI company. I make Mariposa, a synthesizer you can already play.",
     "touch": "Touch it."
   },
   "experience": {
@@ -69,7 +68,8 @@
     "business": "If you need something for your business, we do that at <link>Ápice</link>.",
     "email": "Email",
     "linkedin": "LinkedIn",
-    "github": "GitHub"
+    "github": "GitHub",
+    "instagram": "Instagram"
   },
   "case": {
     "back": "All projects",

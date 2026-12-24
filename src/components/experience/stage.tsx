@@ -30,6 +30,8 @@ function frameFor(form: FormId, width: number, height: number): Frame {
       ? { x: width / 2, y: height * 0.43, radius: Math.min(width * 0.42, height * 0.2) }
       : { x: width / 2, y: height * 0.52, radius: width * 0.23 };
   }
+  // Inside Instagram a phone has less height, and the text needs the same.
+  if (tall && height < 700) return { x: width / 2, y: height * 0.29, radius: Math.min(width * 0.42, height * 0.19) };
   return tall
     ? { x: width / 2, y: height * 0.36, radius: Math.min(width * 0.42, height * 0.25) }
     : { x: width * 0.7, y: height * 0.52, radius: Math.min(width * 0.22, height * 0.37) };
